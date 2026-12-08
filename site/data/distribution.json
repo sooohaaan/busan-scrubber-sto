@@ -1,0 +1,51 @@
+{
+  "issue": "issue-1",
+  "round": "2026-11",
+  "mint": "H8kNf9g9GuVg54zzZ62ujQnATy6PpfDRYgnNKhiZZJHb",
+  "usdcMint": "Sqh5GsmXdkiyDwu2MWawrSYxG9EHBvcWT7EWgBGdYfs",
+  "payouts": [
+    {
+      "holder": "issuer",
+      "label": "발행 기구(역외 SPC, 가칭)",
+      "wallet": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+      "qty": 5000,
+      "amountMicro": "240000000",
+      "sig": "U3xPWVmwXaZCPgn9ATzy9WNeVPa6n8XeqrkDSdffE9ddc2XAcUdJEbox4jAVxHHQCZqyBghsuRVKLYxbSs1Z6X9",
+      "link": "https://explorer.solana.com/tx/U3xPWVmwXaZCPgn9ATzy9WNeVPa6n8XeqrkDSdffE9ddc2XAcUdJEbox4jAVxHHQCZqyBghsuRVKLYxbSs1Z6X9?cluster=devnet"
+    },
+    {
+      "holder": "inv-sg-gen",
+      "label": "투자자 A (싱가포르, 일반)",
+      "wallet": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8",
+      "qty": 10000,
+      "amountMicro": "480000000",
+      "sig": "JSR8Y3PCNbvUGtYDXyCFCGST4Gve53K1znHo8Y1hvM4dqHBFSKmFK3ELyQYyqF4PN3RQvTtVSAPVTsvfx9rVJQw",
+      "link": "https://explorer.solana.com/tx/JSR8Y3PCNbvUGtYDXyCFCGST4Gve53K1znHo8Y1hvM4dqHBFSKmFK3ELyQYyqF4PN3RQvTtVSAPVTsvfx9rVJQw?cluster=devnet"
+    },
+    {
+      "holder": "inv-us-pro",
+      "label": "투자자 B (미국, 전문)",
+      "wallet": "5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx",
+      "qty": 75000,
+      "amountMicro": "3600000000",
+      "sig": "3WgsYzZqrDy88LqgxTgXTXaVnUYXcb6waJD6A5S3zXyiDGz1zZtYh4fZuPRZAdb2tyEeutmF5GNPiKGtiPtxE845",
+      "link": "https://explorer.solana.com/tx/3WgsYzZqrDy88LqgxTgXTXaVnUYXcb6waJD6A5S3zXyiDGz1zZtYh4fZuPRZAdb2tyEeutmF5GNPiKGtiPtxE845?cluster=devnet"
+    },
+    {
+      "holder": "inv-jp-gen",
+      "label": "투자자 C (일본, 일반)",
+      "wallet": "CMvbBS1q6UciZhyVCnx9k7svUrNR4BUVvur5vwCXFCBX",
+      "qty": 10000,
+      "amountMicro": "480000000",
+      "sig": "4xjDz77HQRr1LA1aYgQVmSdveZHPd9vgqeZxNCoDb8ue4keAY5TbXxhQCLTHK7UtQzFukbze7rem7odSzcSDbZGz",
+      "link": "https://explorer.solana.com/tx/4xjDz77HQRr1LA1aYgQVmSdveZHPd9vgqeZxNCoDb8ue4keAY5TbXxhQCLTHK7UtQzFukbze7rem7odSzcSDbZGz?cluster=devnet"
+    }
+  ],
+  "payment": {
+    "amountMicro": "4800000000",
+    "sig": "4WM7xJc2k9aGrtjcBmznEyZCM9UGkzqF5xxdMVzhffi3YWhMRDycs79Kv3GNpbmTH7LTzwjtXRtzjrhaKLVKoUxu",
+    "link": "https://explorer.solana.com/tx/4WM7xJc2k9aGrtjcBmznEyZCM9UGkzqF5xxdMVzhffi3YWhMRDycs79Kv3GNpbmTH7LTzwjtXRtzjrhaKLVKoUxu?cluster=devnet",
+    "at": "2026-12-08T06:59:38.434Z"
+  },
+  "check": "들어온 금액 4,800 = 보낸 합계 4,800 + 남은 끝수 0"
+}

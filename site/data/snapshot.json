@@ -1,0 +1,330 @@
+{
+ "mint": "H8kNf9g9GuVg54zzZ62ujQnATy6PpfDRYgnNKhiZZJHb",
+ "readAt": "2026-12-08T12:30:52.601Z",
+ "token": {
+  "supply": "100000",
+  "decimals": 0,
+  "mintAuthority": null,
+  "freezeAuthority": "DNVR4kdEA38ZjVY47tCLM4o34wB9VeK2VLuMWLPk3jeV",
+  "defaultFrozen": true,
+  "hookProgram": "4bjkgZd7DN9EhLkA4cKdoDUB4cGbmh4wbLaE4DdDoCqG",
+  "permanentDelegate": "DNVR4kdEA38ZjVY47tCLM4o34wB9VeK2VLuMWLPk3jeV",
+  "name": "부산 스크러버 1호",
+  "symbol": "BSS1",
+  "metadata": [
+   [
+    "notice",
+    "시연 데이터. 실제 상품이 아닙니다."
+   ],
+   [
+    "asset",
+    "스크러버(탈황장치) 리스"
+   ],
+   [
+    "asset_desc",
+    "벌크선 1척에 설치한 스크러버(탈황장치)의 리스 채권. 수익은 리스료뿐"
+   ],
+   [
+    "lease_terms",
+    "5년, 월 리스료 고정, 선사가 운영자 지갑으로 모의 USDC 납입"
+   ],
+   [
+    "prospectus_sha256",
+    "87022de52520a60917b932d0fb7396c32f976a41ccfca0bcdefde1a0e5729113"
+   ],
+   [
+    "asset_holder",
+    "가칭 해양설비리스(주) (요건을 갖춘 제3자)"
+   ],
+   [
+    "unit_price_krw",
+    "10000"
+   ],
+   [
+    "data_month",
+    "2026-11"
+   ],
+   [
+    "sox_reduction",
+    "18.4 t (황산화물 저감량)"
+   ],
+   [
+    "fuel_consumption",
+    "1240 t (연료 소모량)"
+   ],
+   [
+    "co2_emission",
+    "3861.4 t (CO2 배출량)"
+   ],
+   [
+    "scrubber_hours",
+    "652 h (스크러버 가동 시간)"
+   ],
+   [
+    "data_status",
+    "미검증 잠정치"
+   ]
+  ]
+ },
+ "config": {
+  "price": 10000,
+  "limits": [
+   null,
+   100000000,
+   100000000,
+   null
+  ]
+ },
+ "records": [
+  {
+   "address": "4g9Sp3LdsAmb7cuY5qJbzZJmKkxWYpiJzLRBJWd5or5V",
+   "type": "전문",
+   "typeCode": 3,
+   "year": 2026,
+   "cumulative": 750000000,
+   "wallet": "5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx"
+  },
+  {
+   "address": "AhLEwS51ckZo4VLE9XopXUHfLqT1vVyCDn7LvkeUdiVM",
+   "type": "일반",
+   "typeCode": 1,
+   "year": 2026,
+   "cumulative": 100000000,
+   "wallet": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8"
+  },
+  {
+   "address": "Ef4r6amn6VF4J8vZmqq83R1CaCF5bXfDkp4dRaYMK8nk",
+   "type": "일반",
+   "typeCode": 1,
+   "year": 2026,
+   "cumulative": 100000000,
+   "wallet": "CMvbBS1q6UciZhyVCnx9k7svUrNR4BUVvur5vwCXFCBX"
+  },
+  {
+   "address": "FfpEwDAkUHFuxzs23ujYsNjKPR7ryr2fKu7qEvqmhQsq",
+   "type": "발행사",
+   "typeCode": 0,
+   "year": 2026,
+   "cumulative": 0,
+   "wallet": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt"
+  }
+ ],
+ "holders": [
+  {
+   "account": "GpMxWUzwwuTTTTv5HFocWULyVFbhNYNwmvyFsigZWtr7",
+   "owner": "5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx",
+   "amount": 75000,
+   "frozen": false
+  },
+  {
+   "account": "CdbTFmbZwSe6JqzLi98uc3VT9TASVZ5V1kLtkesR62FR",
+   "owner": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8",
+   "amount": 10000,
+   "frozen": false
+  },
+  {
+   "account": "FnWSiiRFSH23HH3pEcoGzVznvM7ZirWNor24p4bwubDG",
+   "owner": "CMvbBS1q6UciZhyVCnx9k7svUrNR4BUVvur5vwCXFCBX",
+   "amount": 10000,
+   "frozen": false
+  },
+  {
+   "account": "AuRcuGNCmqs5WyG6J3RRJ68CGyuzRMKvwkwD9a2XDTAt",
+   "owner": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "amount": 5000,
+   "frozen": false
+  }
+ ],
+ "activity": [
+  {
+   "sig": "23GLjgyESwtTBFyrg4CNa69Hn11FQf2aRy9k2h8iPjCZSgxREEGkzBPSKbkxT9TCueurEwWRxWKDJewLzhYyKcNq",
+   "time": 1796713196,
+   "ok": true,
+   "kind": "공시 기록",
+   "from": null,
+   "to": null,
+   "amount": null,
+   "reason": null
+  },
+  {
+   "sig": "3yxjCj9sDCW1hhKuNWTjBjX8HjbW6yFj9etxaXX8f5WVjRjr8SJpnffGqBgW8uaUEBwrJLacFWZYtt7tNHKjbELr",
+   "time": 1796713195,
+   "ok": true,
+   "kind": "공시 기록",
+   "from": null,
+   "to": null,
+   "amount": null,
+   "reason": null
+  },
+  {
+   "sig": "3SgVzsdKsM3p1acHVaLSSbpzYGfK29KKHAN8tDVMtb3wwyhngL1hY6iocJtpxY9dzr2iZJ8N7QeQNWqapLKaNbQk",
+   "time": 1796713193,
+   "ok": true,
+   "kind": "데이터 기록",
+   "from": null,
+   "to": null,
+   "amount": null,
+   "reason": "busan-sto report issue-1 2026-11 sha256=ddf99ed00344eab75be688733b2b188510599c02eb2b3e5a306eb6a572d32ad3 status=미검증 잠정치"
+  },
+  {
+   "sig": "4dxX7u3WvFQcLeUwpRnA7HH1T6WhPURncJeSKqBvfdkiKHcghfiZndTTqMeD75LaKJ9GKZBGXuHKFQ3FfYAoMLP1",
+   "time": 1796713172,
+   "ok": true,
+   "kind": "전송",
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx",
+   "amount": 65499,
+   "reason": "HOOK pass: 유형=전문 누적=750000000 이번=654990000 한도=없음 (원, 2026년)"
+  },
+  {
+   "sig": "4rjkcrv8d2ocQUDDdiwG5Ap55v6ijYWxQh3dRBifZh3HB1yY7smjj1c1aBNzhV8AZi8eoA3FxBE1ujCciqRU6G5D",
+   "time": 1796713169,
+   "ok": true,
+   "kind": "전송",
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "CMvbBS1q6UciZhyVCnx9k7svUrNR4BUVvur5vwCXFCBX",
+   "amount": 10000,
+   "reason": "HOOK pass: 유형=일반 누적=100000000 이번=100000000 한도=100000000 (원, 2026년)"
+  },
+  {
+   "sig": "3V6ZiZNiSQcHn3nA4UYdwtsw2jd96rwCpruhfeHoRiAof6h6mT3Rf1VYG5sTP4Hfo79rjT1SsYrRZrRjEHtpc1Yv",
+   "time": 1796713168,
+   "ok": true,
+   "kind": "전송",
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8",
+   "amount": 9500,
+   "reason": "HOOK pass: 유형=일반 누적=100000000 이번=95000000 한도=100000000 (원, 2026년)"
+  },
+  {
+   "sig": "2uStzB373N5v59R1NfK9VZmW4F62P19ZDDpAHvnxBAfxEqZfWf4ttkvuFqYXawmRbVz7ctDXFCEXgBVCg3CDrspE",
+   "time": 1796713166,
+   "ok": true,
+   "kind": "전송",
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx",
+   "amount": 9501,
+   "reason": "HOOK pass: 유형=전문 누적=95010000 이번=95010000 한도=없음 (원, 2026년)"
+  },
+  {
+   "sig": "5fkaPGg1QuoCYiZM2S4SdNe6jBApKJNumECuGwKGrSrMNEGDy9AxeAii6ftNZZSnGzJc3HD7eaa5ECycDXBUDZ1q",
+   "time": 1796713164,
+   "ok": false,
+   "kind": "전송",
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8",
+   "amount": 9501,
+   "reason": "HOOK reject: 연간 한도 초과 유형=일반 누적=5000000 이번=95010000 한도=100000000 (원, 2026년)"
+  },
+  {
+   "sig": "4kEL6suahnr8qLuEp23h4K24omKEgo2g3m2qyreuF75ZBcN1mrkrTYQsm4nEXcyxZKm1dk5mXrubxvZUMUf5ytFs",
+   "time": 1796713162,
+   "ok": true,
+   "kind": "KYC 승인",
+   "from": null,
+   "to": "CMvbBS1q6UciZhyVCnx9k7svUrNR4BUVvur5vwCXFCBX",
+   "amount": null,
+   "reason": "HOOK register: 지갑=CMvbBS1q6UciZhyVCnx9k7svUrNR4BUVvur5vwCXFCBX 유형=일반"
+  },
+  {
+   "sig": "5QZW8FuTiKsvat59qF8k59tasiMtiCXmsyos6Cyxf1vCFVeX6gKGQjQFG835bmYyHWAK1cteKznVWvXdgCtAtQmn",
+   "time": 1796713158,
+   "ok": true,
+   "kind": "KYC 승인",
+   "from": null,
+   "to": "5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx",
+   "amount": null,
+   "reason": "HOOK register: 지갑=5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx 유형=전문"
+  },
+  {
+   "sig": "22zQNdBEGgwH3vTGvH1ArPrtRe26gNaSB8tJ98kKG1gArjQ1VCw4LsYRpnGat7ZMns1povdGUQtVK5CWGx767rDj",
+   "time": 1796713156,
+   "ok": true,
+   "kind": "전송",
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8",
+   "amount": 500,
+   "reason": "HOOK pass: 유형=일반 누적=5000000 이번=5000000 한도=100000000 (원, 2026년)"
+  },
+  {
+   "sig": "4SgMywnBgX3oswUStDCjuKAdb1dxw1jrF195hyqzGTRhHffpSBCAUur1FkUXsDBTCXwf86AMFAXcEYS8fnhhuQ9a",
+   "time": 1796713152,
+   "ok": true,
+   "kind": "KYC 승인",
+   "from": null,
+   "to": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8",
+   "amount": null,
+   "reason": "HOOK register: 지갑=3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8 유형=일반"
+  },
+  {
+   "sig": "4wB8JL6Wike6xaxugdaEC7aUDy51142ELb4QtPUpDUKrQzjYaTeLkevZG5pYMsQQZ8ATKHZifLc1bVHBgY6ZykSr",
+   "time": 1796713150,
+   "ok": false,
+   "kind": "전송",
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8",
+   "amount": 500,
+   "reason": "Error: Account is frozen (KYC 승인 전 계좌)"
+  },
+  {
+   "sig": "4XiC6VBHENDsX6agFwsK97CHVbP33QuxrSeJzGR1rL6pRR6AixhTPozCnRKa4AfK6U23RjNmcEEkT72ufGo2Mzdp",
+   "time": 1796713144,
+   "ok": true,
+   "kind": "계좌 생성 (동결 상태)",
+   "from": null,
+   "to": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8",
+   "amount": null,
+   "reason": null
+  },
+  {
+   "sig": "5iBwr34VqCtojzJXnKuxDRmnNX7E5UEPbkcWH9xygvFkZmxcRFhHHVrjb2nUrFaVsEYYxMZFf4Ai56rQFMWoRgbX",
+   "time": 1796713143,
+   "ok": true,
+   "kind": "발행",
+   "from": null,
+   "to": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "amount": 100000,
+   "reason": "전량 발행 + 같은 거래에서 발행 권한 없앰"
+  },
+  {
+   "sig": "2jTph4m9BopYAWXqA98T5meMcCeRLuQCWgKtVnywWTyLHcKegf2nbjLDhKR5kGogDPhNWgyNx5b81FAtuqt5djs6",
+   "time": 1796713142,
+   "ok": true,
+   "kind": "KYC 승인",
+   "from": null,
+   "to": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "amount": null,
+   "reason": "HOOK register: 지갑=vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt 유형=발행사"
+  },
+  {
+   "sig": "1mh7eiXagBP5Wq6ERCFxLJxaSUEZtMX3wiSX6CmacpFj155dBo9BfUnbpipKPoQv82kg5Y2U7aueqXMpuHBBwb8",
+   "time": 1796713141,
+   "ok": true,
+   "kind": "투자 규칙 설정",
+   "from": null,
+   "to": null,
+   "amount": null,
+   "reason": "HOOK config: 단가=10000원, 한도(원) 발행사=없음 일반=100000000 적격=100000000 전문=없음"
+  },
+  {
+   "sig": "nUEKzUfwV4NGjnB1HwQkFfdfiaGWwyeffj1cHAddpBnJW5oyqtciF9Vb6bpKVAx8UbLj8xaVp76hJZebHnYhah8",
+   "time": 1796713140,
+   "ok": true,
+   "kind": "공시 기록",
+   "from": null,
+   "to": null,
+   "amount": null,
+   "reason": null
+  },
+  {
+   "sig": "3hqS6T8FAiadGcXXbvVdC4a74MwyAvD7KwYnxnyFoDnfgPeLnuB3QRWcJ8DiLQ7qaQYfHWTNw412MwCnJEUs8x35",
+   "time": 1796713139,
+   "ok": true,
+   "kind": "토큰 생성",
+   "from": null,
+   "to": null,
+   "amount": null,
+   "reason": null
+  }
+ ]
+}

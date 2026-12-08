@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부산 스크러버 1호 · devnet 현황 (읽기 전용)</title>
+<meta name="description" content="규제 요건을 토큰이 지키는 선박 탈황장치 리스 토큰증권. Solana devnet에서 직접 읽은 현황.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">부산 블록체인 해커톤 2026 · 트랙 1 BUSAN RWA</p>
+    <h1>부산 스크러버 1호 <span class="muted">devnet 현황</span></h1>
+    <p class="lede">규제 요건을 <b class="amber">서류가 아니라</b> <b class="teal">토큰이</b> 지키는 선박 탈황장치 리스 토큰증권. 이 페이지는 Solana devnet을 <b>직접 읽기만</b> 합니다. 지갑 연결도, 거래 버튼도 없습니다.</p>
+    <div class="status">
+      <span id="badge" class="badge">불러오는 중…</span>
+      <span id="readAt" class="muted"></span>
+      <button id="refresh" class="btn" type="button">체인에서 다시 읽기</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="guide card">
+    <h2>30초 안에 볼 것</h2>
+    <ol>
+      <li><b>거절된 전송</b>: 아래 "최근 거래"의 빨간 줄. 일반투자자가 연간 한도(1억 원)를 넘게 사려 하자 훅이 거절했고, 이유가 체인 로그에 남았습니다.</li>
+      <li><b>투자자 한도 막대</b>: 투자자마다 올해 누적 매수액이 체인의 투자자 기록에 저장됩니다.</li>
+      <li><b>보고서 지문</b>: 체인 메모의 sha256과 저장소 보고서 파일의 sha256을 이 브라우저에서 직접 계산해 비교합니다.</li>
+    </ol>
+    <p class="muted small">모든 줄의 링크는 Solana Explorer로 이어집니다. 시연 데이터이며 실제 상품·인물·회사가 아닙니다.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">토큰 <span class="muted" id="tokenName"></span></h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>켜진 규제 기능</h3>
+        <ul id="features" class="checks"></ul>
+      </div>
+      <div class="card">
+        <h3>공시 정보 <span class="muted small">(토큰 메타데이터)</span></h3>
+        <table id="meta" class="kv"></table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">투자자와 연간 한도</h2>
+    <div class="card">
+      <div class="scrollx"><table id="investors" class="tbl"></table></div>
+      <p class="muted small" id="limitNote"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">최근 거래 <span class="muted small">(이 토큰이 들어간 거래, 최신순)</span></h2>
+    <div class="card">
+      <div id="activity" class="acts"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">리스료 분배와 운항·배출 데이터 <span class="muted small">(2026-11)</span></h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>리스료 분배 <span class="muted small">(모의 USDC)</span></h3>
+        <div class="scrollx"><table id="dist" class="tbl"></table></div>
+        <p class="muted small" id="distNote"></p>
+      </div>
+      <div class="card">
+        <h3>보고서 지문 비교</h3>
+        <div id="report"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>코드: <a href="https://github.com/sooohaaan/busan-scrubber-sto" target="_blank" rel="noopener">github.com/sooohaaan/busan-scrubber-sto</a> · 훅 프로그램 <a id="hookLink" target="_blank" rel="noopener"></a></p>
+  <p class="muted">devnet 시연입니다. 공개 RPC가 요청을 제한하면 마지막으로 저장한 현황(스냅샷)을 보여 주고, 그 시각을 위에 표시합니다. 1인 참가 · 코드와 문서는 AI 코딩 도구(Claude Code)로 생성했습니다.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
