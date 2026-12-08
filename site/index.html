@@ -34,6 +34,7 @@
       <a href="#sec-investors">투자자·한도</a>
       <a href="#sec-activity">거래</a>
       <a href="#sec-data">분배·데이터</a>
+      <a href="#sec-try">시험 전송</a>
     </nav>
     <button id="refresh" class="btn primary sm" type="button"><span class="ic" data-icon="refresh"></span><span id="refreshText">체인에서 다시 읽기</span></button>
   </div>
@@ -44,7 +45,7 @@
     <div class="wrap">
       <p class="eyebrow">부산 블록체인 해커톤 2026 · 트랙 1 Busan RWA</p>
       <h1 class="h1 reveal-words">규제 요건을 서류가 아니라<br><span class="hl">토큰이 지키는</span> 토큰증권</h1>
-      <p class="lede">선박 탈황장치(스크러버) 리스 채권을 Solana 토큰증권으로 발행한 <b>부산 스크러버 1호</b>의 devnet 현황입니다. 이 페이지는 체인을 <b>직접 읽기만</b> 합니다. 지갑 연결도, 거래 버튼도 없습니다.</p>
+      <p class="lede">선박 탈황장치(스크러버) 리스 채권을 Solana 토큰증권으로 발행한 <b>부산 스크러버 1호</b>의 devnet 현황입니다. 이 페이지는 체인을 <b>직접 읽기만</b> 합니다. 지갑 연결도, 체인에 기록하는 버튼도 없습니다.</p>
       <div class="status" role="status" aria-live="polite">
         <span id="badge" class="badge">불러오는 중…</span>
         <span id="readAt" class="readat"></span>
@@ -142,6 +143,30 @@
           <h3 class="ht"><span class="itile sm g" data-icon="finger"></span>운항·배출 보고서와 지문</h3>
           <table id="ops" class="kv"></table>
           <div id="report"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-try" aria-label="직접 시험 전송">
+    <div class="wrap">
+      <header class="chap reveal-words">
+        <p class="no">05</p>
+        <h2>직접 시험 전송</h2>
+        <p class="sub">보낼 사람·받을 사람·수량을 고르면 devnet의 실제 훅 프로그램이 판정합니다. 시험 실행이라 서명도, 기록도 남지 않습니다.</p>
+      </header>
+      <div class="grid2 reveal-children">
+        <form class="card simform" id="simForm" novalidate>
+          <h3 class="ht"><span class="itile sm" data-icon="transfer"></span>시험할 전송</h3>
+          <label class="fld"><span>보내는 사람</span><select id="simFrom"></select></label>
+          <label class="fld"><span>받는 사람</span><select id="simTo"></select></label>
+          <label class="fld"><span>수량 (개)</span><input id="simQty" type="number" inputmode="numeric" min="1" max="1000000000" step="1" value="1" required><small id="simWon" class="hint"></small></label>
+          <button class="btn primary md" id="simRun" type="submit"><span class="ic" data-icon="shield"></span><span id="simRunText">훅 프로그램에 시험 전송</span></button>
+          <div class="presets"><span class="hint">예시로 바로 해 보기</span><div id="simPresets"></div></div>
+        </form>
+        <div class="card simout">
+          <h3 class="ht"><span class="itile sm" data-icon="doc"></span>판정 결과</h3>
+          <div id="simResult" role="status" aria-live="polite"><p class="empty">왼쪽에서 고르고 시험 전송을 누르세요. 결과는 훅 프로그램이 남긴 로그 그대로입니다.</p></div>
         </div>
       </div>
     </div>

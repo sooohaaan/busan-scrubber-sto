@@ -58,7 +58,9 @@ const KIND_NOTE = {
 };
 
 
+let lastData = null;
 function render(d) {
+  lastData = d; simHints();
   const t = d.token;
   $("tokenName").textContent = `${t.name ?? ""} (${t.symbol ?? ""}) · 총 ${Number(t.supply).toLocaleString("ko-KR")}개`;
   $("hookLink").href = ex("address", HOOK);
@@ -238,6 +240,86 @@ function reveal() {
   targets.forEach((el) => io.observe(el));
 }
 
+/* 직접 시험 전송: 미리 조립한 거래 틀(data/sim.json)에서 수량 8바이트만 바꿔
+ * simulateTransaction(sigVerify:false)으로 devnet의 실제 훅 프로그램을 시험 실행. 서명·전송·기록 없음. */
+let sim = null;
+const SIM_PRESETS = [
+  ["투자자 A에게 1개", "inv-a", 1, "한도가 꽉 찬 일반투자자"],
+  ["투자자 B에게 1,000개", "inv-b", 1000, "한도 없는 전문투자자"],
+  ["투자자 D에게 1개", "inv-d", 1, "KYC 미승인 국내 거주자"],
+];
+const labelOf = (addr) => labels[addr] ?? short(addr);
+const findTo = (key) => sim?.pairs.find((p) => p.from === $("simFrom").value && p.toLabel.startsWith(`투자자 ${key.slice(-1).toUpperCase()}`));
+function simHints() {
+  if (!sim) return;
+  const held = Object.fromEntries((lastData?.holders ?? []).map((h) => [h.owner, h.amount]));
+  for (const o of $("simFrom").options) o.textContent = `${labelOf(o.value).replace(" (역외 SPC, 가칭)", "")}${held[o.value] !== undefined ? ` · 보유 ${n(held[o.value])}개` : ""}`;
+  const q = Math.floor(Number($("simQty").value) || 0), price = lastData?.config?.price ?? 0;
+  $("simWon").textContent = q > 0 && price ? `= ${won(q * price)} (개당 ${n(price)}원)` : "";
+}
+function simTos() {
+  const from = $("simFrom").value, cur = $("simTo").value;
+  $("simTo").innerHTML = sim.pairs.filter((p) => p.from === from).map((p) => `<option value="${p.to}">${esc(p.toLabel)}</option>`).join("");
+  if ([...$("simTo").options].some((o) => o.value === cur)) $("simTo").value = cur;
+}
+function b64ToBytes(b) { return Uint8Array.from(atob(b), (c) => c.charCodeAt(0)); }
+function bytesToB64(u) { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); }
+const TOKEN_ERR = { 1: "보내는 사람의 보유 수량보다 많아 Token-2022가 거절 (잔고 부족)", 17: "계좌가 동결 상태(KYC 승인 전)라 Token-2022가 거절" };
+const HOOK_ERR = { 6002: "받는 사람이 투자자로 등록되지 않아 훅이 거절", 6003: "실제 전송이 아니라 훅이 거절", 6005: "계정이 맞지 않아 훅이 거절" };
+async function runSim(e) {
+  e?.preventDefault();
+  const qty = Math.floor(Number($("simQty").value));
+  if (!(qty >= 1 && qty <= 1e9)) { $("simResult").innerHTML = `<p class="empty">수량은 1개 이상 10억 개 이하의 정수로 넣어 주세요.</p>`; $("simQty").focus(); return; }
+  const p = sim.pairs.find((x) => x.from === $("simFrom").value && x.to === $("simTo").value);
+  if (!p) return;
+  const btn = $("simRun"); btn.disabled = true; btn.classList.add("busy"); $("simRunText").textContent = "훅 프로그램 실행 중…";
+  try {
+    const msg = b64ToBytes(p.message);
+    new DataView(msg.buffer).setBigUint64(p.amountOffset, BigInt(qty) * 10n ** BigInt(sim.decimals), true);
+    const wire = new Uint8Array(1 + 64 * p.sigs + msg.length); wire[0] = p.sigs; wire.set(msg, 1 + 64 * p.sigs);
+    const res = await rpc("simulateTransaction", [bytesToB64(wire), { encoding: "base64", sigVerify: false, replaceRecentBlockhash: true, commitment: "confirmed" }]);
+    const v = res.value;
+    const logs = (v.logs ?? []).map((l) => l.replace(/^Program log: /, ""));
+    const hook = logs.find((l) => l.startsWith("HOOK"));
+    const ie = v.err?.InstructionError?.[1];
+    const code = typeof ie === "object" ? ie.Custom : undefined;
+    let ok = !v.err, title, why;
+    if (ok) { title = "통과 · 훅이 전송을 허용"; why = plain(hook) + " (시험이라 실제 누적액은 그대로)"; }
+    else if (code === 6001) { title = "거절 · 연간 한도 초과"; why = plain(hook); }
+    else if (HOOK_ERR[code]) { title = "거절 · 훅 규칙"; why = HOOK_ERR[code]; }
+    else if (TOKEN_ERR[code]) { title = "거절 · 토큰 프로그램"; why = TOKEN_ERR[code]; }
+    else if (/IncorrectProgramId|InvalidAccountData|UninitializedAccount/.test(JSON.stringify(v.err))) { title = "거절 · 받을 계좌 없음"; why = "받는 사람의 토큰 계좌가 체인에 없습니다. 국내 거주자라 KYC 승인을 하지 않아 계좌가 열리지 않았고, Token-2022가 훅까지 가기 전에 막았습니다."; }
+    else { title = "거절"; why = "아래 로그를 확인하세요."; }
+    const shown = logs.filter((l) => /^HOOK|failed|Error/.test(l)).slice(0, 4);
+    $("simResult").innerHTML = `<div class="verdict ${ok ? "g" : "r"}">${icon(ok ? "check" : "x")}${esc(title)}</div>
+      <p class="simwhy">${esc(labelOf(p.from))} → ${esc(labelOf(p.to))} · ${n(qty)}개<br>${esc(why)}</p>
+      <p class="lbl">${icon("shield")}devnet 프로그램 로그 (시험 실행 · 슬롯 ${n(res.context?.slot ?? 0)})</p>
+      <pre class="simlog">${esc(shown.join("\n") || "(로그 없음)")}</pre>
+      <p class="note">simulateTransaction으로 실행했습니다. 서명이 없고 체인에 보내지 않아 토큰·투자자 기록은 바뀌지 않습니다.</p>`;
+  } catch (err) {
+    $("simResult").innerHTML = `<p class="empty">공개 RPC가 지금 요청을 받지 않습니다(요청 제한 등). 잠시 뒤 다시 눌러 주세요.</p>`;
+    console.warn("시험 전송 실패:", err);
+  } finally { btn.disabled = false; btn.classList.remove("busy"); $("simRunText").textContent = "훅 프로그램에 시험 전송"; }
+}
+async function setupSim() {
+  sim = await fetch("data/sim.json").then((r) => r.json()).catch(() => null);
+  if (!sim || sim.mint !== MINT) { $("sec-try").hidden = true; document.querySelector('.nav a[href="#sec-try"]')?.remove(); return; }
+  const froms = [...new Set(sim.pairs.map((p) => p.from))];
+  $("simFrom").innerHTML = froms.map((f) => `<option value="${f}"></option>`).join("");
+  simTos(); simHints();
+  $("simFrom").addEventListener("change", () => { simTos(); });
+  $("simQty").addEventListener("input", simHints);
+  $("simForm").addEventListener("submit", runSim);
+  $("simPresets").innerHTML = SIM_PRESETS.map(([t, , , d], i) => `<button type="button" class="preset" data-i="${i}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join("");
+  $("simPresets").addEventListener("click", (e) => {
+    const b = e.target.closest(".preset"); if (!b) return;
+    const [, key, qty] = SIM_PRESETS[b.dataset.i];
+    $("simFrom").value = froms[0]; simTos();
+    const p = findTo(key); if (p) $("simTo").value = p.to;
+    $("simQty").value = qty; simHints(); runSim();
+  });
+}
+
 /* 페이지 안 보기 창. 훅 프로그램은 Explorer를 iframe으로(누를 때만 불러옴),
  * 코드는 GitHub 원본 파일을 읽어 와 그림(GitHub 페이지는 iframe을 막음). */
 const SRC_PATH = "sto/program/src/lib.rs";
@@ -347,6 +429,7 @@ function setupViewer() {
 (async () => {
   fillIcons();
   setupViewer();
+  setupSim();
   reveal();
   labels = await fetch("data/labels.json").then((r) => r.json()).catch(() => ({}));
   snap = await fetch("data/snapshot.json").then((r) => r.json()).catch(() => null);

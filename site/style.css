@@ -359,3 +359,22 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .mdtbl th, .mdtbl td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .mdtbl th { color: var(--ink-3); font-weight: 600; font-size: 14px; }
 @media (max-width: 47.99rem) { .md { padding: 4px 20px 28px; } .md h2 { font-size: 22px; } .mdtbl { font-size: 14px; } .mdtbl td:first-child { min-width: 9em; } }
+
+/* 직접 시험 전송 */
+.simform { display: flex; flex-direction: column; gap: 16px; }
+.simform h3 { margin-bottom: 4px; }
+.fld { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.fld select, .fld input { font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); height: 52px; padding: 0 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface, #fff); width: 100%; font-variant-numeric: tabular-nums; }
+.fld select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7684' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; padding-right: 44px; }
+.fld select:focus-visible, .fld input:focus-visible { outline: 2px solid var(--brand-600); outline-offset: 2px; }
+.hint { color: var(--ink-3); font-size: 13px; font-weight: 500; }
+.simform .btn { margin-top: 4px; height: 52px; font-size: 16px; }
+.presets { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+#simPresets { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset { font: inherit; text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 10px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface, #fff); cursor: pointer; min-height: 44px; }
+.preset b { font-size: 14px; color: var(--brand-700); }
+.preset span { font-size: 12px; color: var(--ink-3); }
+.preset:hover { border-color: var(--brand-600); background: var(--brand-50); }
+.simout .empty { color: var(--ink-3); font-size: 15px; line-height: 1.7; }
+.simwhy { margin: 14px 0 18px; color: var(--ink-2); line-height: 1.7; font-size: 15px; }
+.simlog { font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-all; background: var(--fill-2, #f9fafb); border-radius: 14px; padding: 12px 14px; margin: 6px 0 0; color: var(--ink); }

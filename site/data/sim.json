@@ -1,0 +1,70 @@
+{
+ "mint": "H8kNf9g9GuVg54zzZ62ujQnATy6PpfDRYgnNKhiZZJHb",
+ "decimals": 0,
+ "note": "시험 전송용 거래 틀. 서명 없음, 체인에 보내지 않음",
+ "pairs": [
+  {
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8",
+   "fromLabel": "발행 기구(역외 SPC, 가칭)",
+   "toLabel": "투자자 A (싱가포르, 일반)",
+   "sigs": 2,
+   "message": "AgEFCrfNkaZ2RONUKWwgwBclrtgD6ypgVBjfNeYOSYOySHFmDa2LBPxwab9a1eoBnGGBnqBoFhMEj5BVTS9kG9xH7EOQDit34HGmaVDpSyx/e4qiDD+LVWijeTFBExIQBuy74JMnOJ+C65rUwE0nipk1HYDCdbBJyfdBrhkAvDrcKqWFrNBry0Skjo/QRlyKUAiVt+fZ8cqfLj9s5RWkRKJkvbA1eSZAMHjnrAw3OciJR8JckNLfWw8XagEJNKofajmja9hn7gD7HgFzSHceXZXRbgpq4x0zo5biowO0P7/hJqsW77cZVSgcW4I7SkFTUs9UuT41xvVzApQEM8WDXmI/0sbxafUzugfaC/3xHsjuDMpSX/VbBvudCpAvKhS+Ajtuagbd9uHudY/eGEJdvORszdq2GvxNg7kNJ/69+SjYoYv8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCQgDBwQBBgIFCAoMCAcGBQQDAgEA",
+   "amountOffset": 369
+  },
+  {
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx",
+   "fromLabel": "발행 기구(역외 SPC, 가칭)",
+   "toLabel": "투자자 B (미국, 전문)",
+   "sigs": 2,
+   "message": "AgEFCrfNkaZ2RONUKWwgwBclrtgD6ypgVBjfNeYOSYOySHFmDa2LBPxwab9a1eoBnGGBnqBoFhMEj5BVTS9kG9xH7EM2mkLaaW8YvlPVUuPPpL0be1lAwCuTrCF9JTBvaFscmJMnOJ+C65rUwE0nipk1HYDCdbBJyfdBrhkAvDrcKqWF6wFMUcJcqDfOEyK+DfpsqCowvYbftQfulNkPlVbOTHQ1eSZAMHjnrAw3OciJR8JckNLfWw8XagEJNKofajmja9hn7gD7HgFzSHceXZXRbgpq4x0zo5biowO0P7/hJqsW77cZVSgcW4I7SkFTUs9UuT41xvVzApQEM8WDXmI/0sbxafUzugfaC/3xHsjuDMpSX/VbBvudCpAvKhS+Ajtuagbd9uHudY/eGEJdvORszdq2GvxNg7kNJ/69+SjYoYv8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCQgDBwQBBgIFCAoMCAcGBQQDAgEA",
+   "amountOffset": 369
+  },
+  {
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "CMvbBS1q6UciZhyVCnx9k7svUrNR4BUVvur5vwCXFCBX",
+   "fromLabel": "발행 기구(역외 SPC, 가칭)",
+   "toLabel": "투자자 C (일본, 일반)",
+   "sigs": 2,
+   "message": "AgEFCrfNkaZ2RONUKWwgwBclrtgD6ypgVBjfNeYOSYOySHFmDa2LBPxwab9a1eoBnGGBnqBoFhMEj5BVTS9kG9xH7EOTJzifguua1MBNJ4qZNR2AwnWwScn3Qa4ZALw63CqlhcroWZsuzHynDDkQpJdndiMW6LBrZ0pAq8+/JRSVw9EJ26wLkJZ9IfLvfCN1ZZIIgJDJrUOf1oPSXWvNvyd4E481eSZAMHjnrAw3OciJR8JckNLfWw8XagEJNKofajmja9hn7gD7HgFzSHceXZXRbgpq4x0zo5biowO0P7/hJqsW77cZVSgcW4I7SkFTUs9UuT41xvVzApQEM8WDXmI/0sbxafUzugfaC/3xHsjuDMpSX/VbBvudCpAvKhS+Ajtuagbd9uHudY/eGEJdvORszdq2GvxNg7kNJ/69+SjYoYv8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCQgCBwQBBgMFCAoMCAcGBQQDAgEA",
+   "amountOffset": 369
+  },
+  {
+   "from": "vPnP4S9u4LWAGjwJmBCX6bksDTgPD2K5csKQTdhDVZt",
+   "to": "9vm1hyCB7qeQoLPuPwvtJGQXxRScosiMcME6EgEETTgz",
+   "fromLabel": "발행 기구(역외 SPC, 가칭)",
+   "toLabel": "투자자 D (한국 거주, 일반)",
+   "sigs": 2,
+   "message": "AgECBrfNkaZ2RONUKWwgwBclrtgD6ypgVBjfNeYOSYOySHFmDa2LBPxwab9a1eoBnGGBnqBoFhMEj5BVTS9kG9xH7EOTJzifguua1MBNJ4qZNR2AwnWwScn3Qa4ZALw63CqlhdWU1Bh1yyOnbRbnHDJdfmeGSEs7KpkGAbIDjfXyAK6n77cZVSgcW4I7SkFTUs9UuT41xvVzApQEM8WDXmI/0sYG3fbh7nWP3hhCXbzkbM3athr8TYO5DSf+vfko2KGL/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQUEAgQDAQoMCAcGBQQDAgEA",
+   "amountOffset": 237
+  },
+  {
+   "from": "5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx",
+   "to": "3MpNF7uuoiCLc2RB9sbfgwWc37ZPVMJ7ohZmMCaDHfL8",
+   "fromLabel": "투자자 B (미국, 전문)",
+   "toLabel": "투자자 A (싱가포르, 일반)",
+   "sigs": 2,
+   "message": "AgEFCrfNkaZ2RONUKWwgwBclrtgD6ypgVBjfNeYOSYOySHFmPsWAQ+7/jiBmgD21gFlvArQbCb6earYhaI0HJILd3c+QDit34HGmaVDpSyx/e4qiDD+LVWijeTFBExIQBuy74KzQa8tEpI6P0EZcilAIlbfn2fHKny4/bOUVpESiZL2w6wFMUcJcqDfOEyK+DfpsqCowvYbftQfulNkPlVbOTHQ1eSZAMHjnrAw3OciJR8JckNLfWw8XagEJNKofajmja9hn7gD7HgFzSHceXZXRbgpq4x0zo5biowO0P7/hJqsW77cZVSgcW4I7SkFTUs9UuT41xvVzApQEM8WDXmI/0sbxafUzugfaC/3xHsjuDMpSX/VbBvudCpAvKhS+Ajtuagbd9uHudY/eGEJdvORszdq2GvxNg7kNJ/69+SjYoYv8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCQgEBwMBBgIFCAoMCAcGBQQDAgEA",
+   "amountOffset": 369
+  },
+  {
+   "from": "5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx",
+   "to": "CMvbBS1q6UciZhyVCnx9k7svUrNR4BUVvur5vwCXFCBX",
+   "fromLabel": "투자자 B (미국, 전문)",
+   "toLabel": "투자자 C (일본, 일반)",
+   "sigs": 2,
+   "message": "AgEFCrfNkaZ2RONUKWwgwBclrtgD6ypgVBjfNeYOSYOySHFmPsWAQ+7/jiBmgD21gFlvArQbCb6earYhaI0HJILd3c/K6FmbLsx8pww5EKSXZ3YjFuiwa2dKQKvPvyUUlcPRCdusC5CWfSHy73wjdWWSCICQya1Dn9aD0l1rzb8neBOP6wFMUcJcqDfOEyK+DfpsqCowvYbftQfulNkPlVbOTHQ1eSZAMHjnrAw3OciJR8JckNLfWw8XagEJNKofajmja9hn7gD7HgFzSHceXZXRbgpq4x0zo5biowO0P7/hJqsW77cZVSgcW4I7SkFTUs9UuT41xvVzApQEM8WDXmI/0sbxafUzugfaC/3xHsjuDMpSX/VbBvudCpAvKhS+Ajtuagbd9uHudY/eGEJdvORszdq2GvxNg7kNJ/69+SjYoYv8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABCQgEBwMBBgIFCAoMCAcGBQQDAgEA",
+   "amountOffset": 369
+  },
+  {
+   "from": "5E2wzg8g9Bf26EaaJtPLL9ZVhCA821YmK43xA7ifPmmx",
+   "to": "9vm1hyCB7qeQoLPuPwvtJGQXxRScosiMcME6EgEETTgz",
+   "fromLabel": "투자자 B (미국, 전문)",
+   "toLabel": "투자자 D (한국 거주, 일반)",
+   "sigs": 2,
+   "message": "AgECBrfNkaZ2RONUKWwgwBclrtgD6ypgVBjfNeYOSYOySHFmPsWAQ+7/jiBmgD21gFlvArQbCb6earYhaI0HJILd3c/VlNQYdcsjp20W5xwyXX5nhkhLOyqZBgGyA4318gCup+sBTFHCXKg3zhMivg36bKgqML2G37UH7pTZD5VWzkx077cZVSgcW4I7SkFTUs9UuT41xvVzApQEM8WDXmI/0sYG3fbh7nWP3hhCXbzkbM3athr8TYO5DSf+vfko2KGL/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQUEAwQCAQoMCAcGBQQDAgEA",
+   "amountOffset": 237
+  }
+ ]
+}
