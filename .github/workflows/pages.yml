@@ -3,7 +3,7 @@ name: pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "README.md", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # 웹의 README 보기 창이 배포된 커밋과 같은 README를 읽도록 함께 올림
+      - run: cp README.md site/README.md
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

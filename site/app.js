@@ -297,7 +297,9 @@ async function openViewer(kind) {
     body.innerHTML = `<p class="vnote">불러오는 중…</p>`;
     dlg.showModal();
     try {
-      readmeCache ??= await fetch(`https://raw.githubusercontent.com/sooohaaan/busan-scrubber-sto/main/README.md`).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+      // 배포 때 함께 올린 README.md를 먼저 읽고(같은 커밋), 없으면(로컬 등) GitHub 원본
+      const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+      readmeCache ??= await get("README.md").catch(() => get("https://raw.githubusercontent.com/sooohaaan/busan-scrubber-sto/main/README.md"));
       const md = readmeCache.replace(/\n## 만든 방법[\s\S]*?(?=\n## |$)/, "\n");
       body.innerHTML = `<article class="md">${renderMd(md)}</article>`;
     } catch {
