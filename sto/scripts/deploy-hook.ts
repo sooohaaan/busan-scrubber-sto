@@ -57,6 +57,19 @@ console.log("written", so.length, "bytes");
 
 // 3) 이미 배포된 프로그램이면 Upgrade(3), 아니면 새로 배포
 if (await conn.getAccountInfo(prog.publicKey)) {
+  // 새 파일이 기존 자리보다 크면 ExtendProgram(6)으로 자리를 먼저 늘림 (프로그램 데이터 = 머리 45바이트 + 코드)
+  const pdInfo = await conn.getAccountInfo(pd);
+  const room = (pdInfo?.data.length ?? 0) - 45;
+  if (so.length > room) {
+    const extra = Math.max(10240, so.length - room + 1024); // 로더가 한 번에 최소 10,240바이트를 요구함
+    await sendAndConfirmTransaction(conn, new Transaction().add(new TransactionInstruction({ programId: LOADER, data: Buffer.concat([u32(6), u32(extra)]), keys: [
+      { pubkey: pd, isSigner: false, isWritable: true },
+      { pubkey: prog.publicKey, isSigner: false, isWritable: true },
+      { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+      { pubkey: payer.publicKey, isSigner: true, isWritable: true }] })), [payer]);
+    console.log("extended program data by", extra, "bytes");
+    await sleep(5000); // 같은 블록에서 바로 업그레이드하면 거절됨
+  }
   const sig = await sendAndConfirmTransaction(conn, new Transaction().add(
     ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),
     new TransactionInstruction({ programId: LOADER, data: u32(3), keys: [

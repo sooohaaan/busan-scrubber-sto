@@ -61,6 +61,15 @@ exIx.keys.push({ pubkey: configPda(mint), isSigner: false, isWritable: false }, 
 const t6 = await send("훅의 전송 검사 명령을 직접 호출", [exIx]);
 check("전송 없이 훅만 호출", "실패", okfail(t6.ok), t6.ok ? undefined : reason(t6), t6.link);
 
+console.log("\n=== 6-2. 가짜 원천 계정을 넣은 직접 호출 (반드시 실패) ===");
+// 공격자는 자기 프로그램으로 "전송 중" 표시를 흉내 낸 계정을 만들 수 있음. Token-2022가 소유하지 않은 계정을 원천으로 넣어
+// 훅이 계정 소유자부터 확인하는지 봄 (여기서는 Token-2022 소유가 아닌 설정 계정을 가짜 원천으로 씀)
+const fakeIx = createExecuteInstruction(hookId(), configPda(mint), mint, ata(s, "inv-us-pro"), roleKey("issuer").publicKey,
+  getExtraAccountMetaAddress(mint, hookId()), 1n);
+fakeIx.keys.push({ pubkey: configPda(mint), isSigner: false, isWritable: false }, { pubkey: recordPda(mint, roleKey("inv-us-pro").publicKey), isSigner: false, isWritable: true });
+const t6b = await send("Token-2022 계정이 아닌 원천으로 훅 직접 호출", [fakeIx]);
+check("가짜 원천 계정으로 훅 호출", "실패", okfail(t6b.ok), t6b.ok ? undefined : reason(t6b), t6b.link);
+
 console.log("\n=== 7. 투자자끼리 거래도 받는 쪽 한도에 셈 ===");
 const t7 = await transfer(s, "inv-us-pro", "inv-sg-gen", 1);
 check("B → A 1개 (A는 이미 한도)", "실패", okfail(t7.ok), t7.ok ? hookLine(t7.logs) : reason(t7), t7.link);

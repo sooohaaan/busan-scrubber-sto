@@ -5,7 +5,7 @@ import {
   createInitializeMintInstruction, createInitializeDefaultAccountStateInstruction, createInitializeTransferHookInstruction,
   createInitializePermanentDelegateInstruction, createInitializeMetadataPointerInstruction,
   getAssociatedTokenAddressSync, createAssociatedTokenAccountIdempotentInstruction, createThawAccountInstruction,
-  createMintToCheckedInstruction, createTransferCheckedWithTransferHookInstruction, getExtraAccountMetaAddress,
+  createMintToCheckedInstruction, createTransferCheckedWithTransferHookInstruction, createSetAuthorityInstruction, AuthorityType, getExtraAccountMetaAddress,
   getAccount, getMint, getExtensionTypes, getDefaultAccountState, getTransferHook, getPermanentDelegate, getTokenMetadata,
 } from "@solana/spl-token";
 import { createInitializeInstruction, createUpdateFieldInstruction, pack, type TokenMetadata } from "@solana/spl-token-metadata";
@@ -85,8 +85,10 @@ export async function issue(c: IssueConfig): Promise<IssueState> {
   // 4) 발행사 계좌 승인 → 발행사 계좌로 전량 발행 (3-1절 1번: 투자자에게는 전송으로 나눠 줌)
   const a = await approve(state, c.issuer);
   if (!a.ok) throw new Error(`발행사 계좌 승인 실패: ${a.reason}`);
-  const r4 = await send(`발행사 계좌로 ${c.token.totalSupply.toLocaleString("ko-KR")}개 발행`, [
-    createMintToCheckedInstruction(mint.publicKey, ata(state, c.issuer), operator.publicKey, BigInt(c.token.totalSupply) * 10n ** BigInt(c.token.decimals), c.token.decimals, [], T22)]);
+  // 전량 발행과 같은 트랜잭션에서 발행 권한을 없앰: 이후 아무도 훅을 거치지 않고 새로 찍어 줄 수 없음
+  const r4 = await send(`발행사 계좌로 ${c.token.totalSupply.toLocaleString("ko-KR")}개 발행 + 추가 발행 권한 없앰`, [
+    createMintToCheckedInstruction(mint.publicKey, ata(state, c.issuer), operator.publicKey, BigInt(c.token.totalSupply) * 10n ** BigInt(c.token.decimals), c.token.decimals, [], T22),
+    createSetAuthorityInstruction(mint.publicKey, operator.publicKey, AuthorityType.MintTokens, null, [], T22)]);
   if (!r4.ok) throw new Error("발행 실패");
   console.log(`  토큰 주소: ${state.mint}\n    ${addrLink(state.mint)}`);
   await printFeatures(state);
@@ -103,6 +105,7 @@ export async function printFeatures(s: IssueState) {
   row(getDefaultAccountState(m)?.state === AccountState.Frozen, "KYC 통과자만 보유", "새 계좌는 동결 상태로 생성 (Default Account State)");
   row(getTransferHook(m)?.programId.toBase58() === s.hookProgram, "투자 한도·미등록 차단", `전송마다 규칙 프로그램 호출 (Transfer Hook ${s.hookProgram.slice(0, 4)}…)`);
   row(!!getPermanentDelegate(m), "명령에 따른 회수", "지정 권한자가 회수 가능 (Permanent Delegate, 데모에서는 쓰지 않음)");
+  row(m.mintAuthority === null, "추가 발행 막힘", "전량 발행 뒤 발행 권한을 없앰 (한도 검사를 건너뛴 발행 불가)");
   row(types.includes(ExtensionType.TokenMetadata) && !!md?.additionalMetadata.find(([k]) => k === "prospectus_sha256"), "발행 정보 공시", "기초자산·리스 조건·투자설명서 지문 (Metadata)");
 }
 

@@ -1,7 +1,8 @@
 //! 부산 스크러버 STO의 투자 규칙 훅 (Transfer Hook).
 //!
 //! 전송마다 Token-2022가 이 프로그램을 부른다. 하는 일:
-//! 1. 지금 실제 전송 중인지 확인 (훅만 따로 불러 누적액을 조작하지 못하게)
+//! 1. 원천·받는 계정·mint가 진짜 Token-2022 계정이고 이 토큰 것인지, 지금 실제 전송 중인지 확인
+//!    (훅만 따로 부르거나 가짜 계정을 넣어 누적액을 조작하지 못하게)
 //! 2. 받는 사람의 투자자 기록을 찾음. 없으면 "미등록 수신자"로 거절
 //! 3. 이번 수량 × 설정 단가 = 금액으로 환산해 올해 누적액에 더함 (연도가 바뀌었으면 0부터)
 //! 4. 유형별 한도를 넘으면 거절 (같으면 통과). 통과하면 누적액을 기록
@@ -51,6 +52,9 @@ const E_BAD_TYPE: u32 = 6004; // 0x1774 잘못된 투자자 유형
 const E_BAD_ACCOUNT: u32 = 6005; // 0x1775 계정이 맞지 않음
 const E_UNAUTHORIZED: u32 = 6006; // 0x1776 운영자가 아님
 const E_ALREADY: u32 = 6007; // 0x1777 이미 등록됨
+
+/// Token-2022 프로그램 주소. "전송 중" 표시는 이 프로그램이 소유한 계정에만 믿을 수 있음
+const TOKEN_2022_ID: Pubkey = solana_program::pubkey!("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
 
 fn err(code: u32) -> ProgramError {
     ProgramError::Custom(code)
@@ -127,6 +131,15 @@ pub fn year_kst(unix_ts: i64) -> u16 {
     (if m <= 2 { y + 1 } else { y }) as u16
 }
 
+/// 이 mint의 진짜 Token-2022 토큰 계정인지 (소유 프로그램 + 계정 안의 mint 칸 0~32바이트)
+fn is_token_account_of(acc: &AccountInfo, mint: &Pubkey) -> Result<bool, ProgramError> {
+    if *acc.owner != TOKEN_2022_ID {
+        return Ok(false);
+    }
+    let d = acc.try_borrow_data()?;
+    Ok(d.len() >= 165 && d[..32] == mint.as_ref()[..])
+}
+
 /// 원천 토큰 계정에 Token-2022가 켜 둔 "전송 중" 표시가 있는지 확인
 fn is_transferring(source: &AccountInfo) -> Result<bool, ProgramError> {
     let d = source.try_borrow_data()?;
@@ -161,6 +174,18 @@ fn init_config(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> Pr
     }
     if data.len() < 40 {
         return Err(ProgramError::InvalidInstructionData);
+    }
+    // 설정은 이 토큰의 발행 권한자만 만들 수 있음 (다른 사람이 먼저 만들어 자리를 뺏지 못하게)
+    // mint 데이터: 0~4 발행 권한 유무, 4~36 발행 권한자
+    {
+        if *mint.owner != TOKEN_2022_ID {
+            return Err(err(E_BAD_ACCOUNT));
+        }
+        let m = mint.try_borrow_data()?;
+        if m.len() < 82 || m[..4] != [1, 0, 0, 0] || m[4..36] != authority.key.as_ref()[..] {
+            msg!("HOOK error: 이 토큰의 발행 권한자만 설정을 만들 수 있음");
+            return Err(err(E_UNAUTHORIZED));
+        }
     }
     let (expected, bump) = Pubkey::find_program_address(&[CONFIG_SEED, mint.key.as_ref()], program_id);
     if *config.key != expected {
@@ -284,7 +309,11 @@ fn execute(program_id: &Pubkey, accounts: &[AccountInfo], amount: u64) -> Progra
     let config = next_account_info(it)?;
     let record = next_account_info(it)?;
 
-    // 1) 실제 전송 중인지
+    // 1) 진짜 이 토큰의 계정들인지, 실제 전송 중인지
+    if *mint.owner != TOKEN_2022_ID || !is_token_account_of(source, mint.key)? || !is_token_account_of(destination, mint.key)? {
+        msg!("HOOK reject: Token-2022의 이 토큰 계정이 아님 (가짜 계정 거절)");
+        return Err(err(E_BAD_ACCOUNT));
+    }
     if !is_transferring(source)? {
         msg!("HOOK reject: 실제 전송 중이 아님 (훅을 직접 호출할 수 없음)");
         return Err(err(E_NOT_TRANSFERRING));
@@ -335,7 +364,30 @@ fn execute(program_id: &Pubkey, accounts: &[AccountInfo], amount: u64) -> Progra
 
 #[cfg(test)]
 mod tests {
-    use super::year_kst;
+    use super::{is_token_account_of, year_kst, TOKEN_2022_ID};
+    use solana_program::{account_info::AccountInfo, pubkey::Pubkey};
+
+    fn check(owner: &Pubkey, data_mint: &Pubkey, mint: &Pubkey) -> bool {
+        let key = Pubkey::new_unique();
+        let mut lamports = 0u64;
+        let mut data = vec![0u8; 200];
+        data[..32].copy_from_slice(data_mint.as_ref());
+        let acc = AccountInfo::new(&key, false, false, &mut lamports, &mut data, owner, false, 0);
+        is_token_account_of(&acc, mint).unwrap()
+    }
+
+    #[test]
+    fn rejects_fake_token_accounts() {
+        let mint = Pubkey::new_unique();
+        let fake_program = Pubkey::new_unique();
+        // 진짜: Token-2022 소유 + 이 mint
+        assert!(check(&TOKEN_2022_ID, &mint, &mint));
+        // 가짜 1: 다른 프로그램이 만든 계정 (내용을 마음대로 쓸 수 있음)
+        assert!(!check(&fake_program, &mint, &mint));
+        // 가짜 2: Token-2022 계정이지만 다른 토큰 것
+        assert!(!check(&TOKEN_2022_ID, &Pubkey::new_unique(), &mint));
+    }
+
     #[test]
     fn year_boundary_kst() {
         // 2026-12-31 14:59:59 UTC = 2026-12-31 23:59:59 KST

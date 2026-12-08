@@ -1,18 +1,19 @@
-<section id="demo-limit" class="dark hasfoot">
+<section id="demo-limit" class="hasfoot">
 <div class="head">
-<p class="eyebrow">시연 2 · 투자 한도 훅</p>
-<h2>전송마다 훅이 한도를 검사하고, 이유를 체인에 남깁니다</h2>
+<p class="eyebrow">07 · 시연 2 · 투자 한도 훅</p>
+<h2>전송마다 훅이 한도를 검사하고, <span class="hl">이유를 체인에 남깁니다</span></h2>
 </div>
-<div class="log in" style="--i:0;background:#0A1622">
+<div class="log in" style="--i:0">
 <p class="ng">HOOK reject: 연간 한도 초과 유형=일반 누적=5000000 이번=95010000 한도=100000000 (원, 2026년)</p>
 <p class="ok">HOOK pass: 유형=전문 … 한도=없음</p>
 <p class="ok">HOOK pass: 유형=일반 누적=100000000 이번=100000000 한도=100000000</p>
 </div>
 <div class="cards c3">
-<div class="card in" style="--i:1"><p class="label">같으면 통과, 넘으면 거절</p><p class="desc">정확히 1억 원은 통과, 1개(1만 원)만 더해도 거절. 거절되면 누적액은 그대로</p></div>
-<div class="card in" style="--i:2"><p class="label">미등록 수신자 거절</p><p class="desc">동결만 풀고 투자자 기록이 없는 계좌로는 보낼 수 없음</p></div>
-<div class="card in" style="--i:3"><p class="label">직접 호출 거절</p><p class="desc">전송 없이 훅만 불러 누적액을 바꾸려 하면 "실제 전송 중이 아님"</p></div>
+<div class="card pm in" style="--i:1"><p class="label">같으면 통과, 넘으면 거절</p><p class="desc">정확히 1억 원은 통과, 1개(1만 원)만 더해도 거절. 거절되면 누적액은 그대로</p></div>
+<div class="card pm in" style="--i:2"><p class="label">미등록 수신자 거절</p><p class="desc">동결만 풀고 투자자 기록이 없는 계좌로는 보낼 수 없음</p></div>
+<div class="card pm in" style="--i:3"><p class="label">직접 호출·가짜 계정 거절</p><p class="desc">전송 없이 훅만 부르거나 Token-2022 계정이 아닌 가짜 계정을 넣으면 거절</p></div>
 </div>
-<p class="foot">금액 = 수량 × 설정 단가(1만 원). 한국 시각 기준으로 해가 바뀌면 누적액을 다시 셉니다(단위 테스트로 확인).</p>
-<aside>이 장면의 핵심 화면은 Explorer의 Program Logs에 찍힌 거절 이유 한 줄입니다. 일반투자자가 한도를 넘게 사려 하면 거절되고, 전문투자자는 같은 수량이 통과합니다. 경계값, 미등록 수신자, 훅 직접 호출도 모두 막힙니다.</aside>
+<p class="key">거절 이유가 Explorer의 <span class="hl">Program Logs</span>에 그대로 남습니다</p>
+<p class="foot">금액 = 수량 × 단가(1만 원). 해외 "일반" 투자자는 한도 기능을 보이려고 넣은 시연 데이터입니다(실제 해외분은 전문·적격 한정).</p>
+<aside>이 장면의 핵심 화면은 Explorer의 Program Logs에 찍힌 거절 이유 한 줄입니다. 일반투자자가 한도를 넘게 사려 하면 거절되고, 전문투자자는 같은 수량이 통과합니다. 경계값, 미등록 수신자, 훅 직접 호출, 가짜 계정을 넣은 호출도 모두 막힙니다. 가짜 계정 검사는 심사 관점 점검에서 찾은 구멍을 12월 8일에 막은 것입니다.</aside>
 </section>
