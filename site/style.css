@@ -79,3 +79,20 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; }
   .hash { word-break: break-all; }
 }
 .grid2 > * { min-width: 0; }
+/* 요약 숫자 4칸 */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+.stat { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.stat:hover { border-color: var(--accent); }
+.stat b { font-size: 26px; line-height: 1.2; color: var(--ink); font-weight: 800; letter-spacing: -0.5px; }
+.stat.r b { color: var(--red); } .stat.a b { color: var(--amber); } .stat.g b { color: var(--green); }
+@media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } .stat b { font-size: 22px; } }
+.guide a { border-bottom: none; } .guide a b { color: var(--accent-lt); border-bottom: 1px solid rgba(196, 193, 247, .35); }
+.acts-head { font-size: 14px; font-weight: 700; color: var(--muted); margin: 4px 0 2px; }
+.acts-head.r { color: var(--red); }
+#rejected:empty { display: none; }
+#rejected { margin-bottom: 18px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+.badge.wait { color: var(--accent-lt); border-color: rgba(149, 144, 239, .5); }
+.sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.kv td.ok { width: 22px; color: var(--green); font-weight: 800; padding-right: 0; }
+#ops { margin-bottom: 14px; }
+section { scroll-margin-top: 16px; }

@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>부산 스크러버 1호 · devnet 현황 (읽기 전용)</title>
 <meta name="description" content="규제 요건을 토큰이 지키는 선박 탈황장치 리스 토큰증권. Solana devnet에서 직접 읽은 현황.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부산 스크러버 1호 · devnet 현황 (읽기 전용)">
+<meta property="og:description" content="규제 요건을 서류가 아니라 토큰이 지키는 선박 탈황장치 리스 토큰증권. 거절된 전송, 투자자별 한도, 리스료 분배, 보고서 지문을 Solana devnet에서 직접 읽어 보여 줍니다.">
+<meta property="og:url" content="https://sooohaaan.github.io/busan-scrubber-sto/">
+<meta name="theme-color" content="#0b1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239590ef'/%3E%3Cpath d='M6 19c3.3 3 6.7 3 10 0s6.7-3 10 0' stroke='%230b1120' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M11 13h10' stroke='%230b1120' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -19,6 +25,12 @@
       <span id="readAt" class="muted"></span>
       <button id="refresh" class="btn" type="button">체인에서 다시 읽기</button>
     </div>
+    <nav class="stats" aria-label="요약">
+      <a class="stat r" href="#sec-activity"><b id="sReject">–</b><span>규칙이 거절한 전송</span></a>
+      <a class="stat" href="#sec-investors"><b id="sInv">–</b><span id="sInvSub">KYC 승인 투자자</span></a>
+      <a class="stat a" href="#sec-data"><b id="sDist">–</b><span id="sDistSub">리스료 분배 (mUSDC)</span></a>
+      <a class="stat g" href="#sec-data"><b id="sHash">–</b><span>운항·배출 보고서 지문</span></a>
+    </nav>
   </div>
 </header>
 
@@ -26,14 +38,14 @@
   <section class="guide card">
     <h2>30초 안에 볼 것</h2>
     <ol>
-      <li><b>거절된 전송</b>: 아래 "최근 거래"의 빨간 줄. 일반투자자가 연간 한도(1억 원)를 넘게 사려 하자 훅이 거절했고, 이유가 체인 로그에 남았습니다.</li>
-      <li><b>투자자 한도 막대</b>: 투자자마다 올해 누적 매수액이 체인의 투자자 기록에 저장됩니다.</li>
-      <li><b>보고서 지문</b>: 체인 메모의 sha256과 저장소 보고서 파일의 sha256을 이 브라우저에서 직접 계산해 비교합니다.</li>
+      <li><a href="#sec-activity"><b>거절된 전송</b></a>: "최근 거래" 맨 위의 빨간 줄. 일반투자자가 연간 한도(1억 원)를 넘게 사려 하자 훅이 거절했고, 이유가 체인 로그에 남았습니다.</li>
+      <li><a href="#sec-investors"><b>투자자 한도 막대</b></a>: 투자자마다 올해 누적 매수액이 체인의 투자자 기록에 저장됩니다.</li>
+      <li><a href="#sec-data"><b>보고서 지문</b></a>: 체인 메모의 sha256과 저장소 보고서 파일의 sha256을 이 브라우저에서 직접 계산해 비교합니다.</li>
     </ol>
     <p class="muted small">모든 줄의 링크는 Solana Explorer로 이어집니다. 시연 데이터이며 실제 상품·인물·회사가 아닙니다.</p>
   </section>
 
-  <section>
+  <section id="sec-token">
     <h2 class="sec">토큰 <span class="muted" id="tokenName"></span></h2>
     <div class="grid2">
       <div class="card">
@@ -47,7 +59,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="sec-investors">
     <h2 class="sec">투자자와 연간 한도</h2>
     <div class="card">
       <div class="scrollx"><table id="investors" class="tbl"></table></div>
@@ -55,14 +67,15 @@
     </div>
   </section>
 
-  <section>
-    <h2 class="sec">최근 거래 <span class="muted small">(이 토큰이 들어간 거래, 최신순)</span></h2>
+  <section id="sec-activity">
+    <h2 class="sec">최근 거래 <span class="muted small">(이 토큰이 들어간 거래)</span></h2>
     <div class="card">
+      <div id="rejected" class="acts"></div>
       <div id="activity" class="acts"></div>
     </div>
   </section>
 
-  <section>
+  <section id="sec-data">
     <h2 class="sec">리스료 분배와 운항·배출 데이터 <span class="muted small">(2026-11)</span></h2>
     <div class="grid2">
       <div class="card">
@@ -71,7 +84,8 @@
         <p class="muted small" id="distNote"></p>
       </div>
       <div class="card">
-        <h3>보고서 지문 비교</h3>
+        <h3>운항·배출 보고서와 지문</h3>
+        <table id="ops" class="kv"></table>
         <div id="report"></div>
       </div>
     </div>
