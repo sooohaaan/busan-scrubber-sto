@@ -9,6 +9,11 @@
 <meta property="og:title" content="부산 스크러버 1호 · devnet 현황 (읽기 전용)">
 <meta property="og:description" content="규제 요건을 서류가 아니라 토큰이 지키는 선박 탈황장치 리스 토큰증권. 거절된 전송, 투자자별 한도, 리스료 분배, 보고서 지문을 Solana devnet에서 직접 읽어 보여 줍니다.">
 <meta property="og:url" content="https://sooohaaan.github.io/busan-scrubber-sto/">
+<meta property="og:image" content="https://sooohaaan.github.io/busan-scrubber-sto/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="부산 스크러버 1호 — 규제 요건을 서류가 아니라 토큰이 지키는 토큰증권">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235544cc'/%3E%3Cpath d='M6 19c3.3 3 6.7 3 10 0s6.7-3 10 0' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M11 13h10' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -19,9 +24,10 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="부산 스크러버 1호 처음으로">부산 스크러버 1호 <span class="chip">devnet 현황</span></a>
+    <a class="logo" href="#main" aria-label="부산 스크러버 1호 처음으로">부산 스크러버 1호 <span class="chip">devnet 현황</span></a>
     <nav class="nav" aria-label="페이지 안 이동">
       <a href="#sec-guide">30초 요약</a>
       <a href="#sec-token">토큰</a>
@@ -33,13 +39,13 @@
   </div>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
   <section class="hero" aria-label="소개">
     <div class="wrap">
       <p class="eyebrow">부산 블록체인 해커톤 2026 · 트랙 1 Busan RWA</p>
       <h1 class="h1 reveal-words">규제 요건을 서류가 아니라<br><span class="hl">토큰이 지키는</span> 토큰증권</h1>
       <p class="lede">선박 탈황장치(스크러버) 리스 채권을 Solana 토큰증권으로 발행한 <b>부산 스크러버 1호</b>의 devnet 현황입니다. 이 페이지는 체인을 <b>직접 읽기만</b> 합니다. 지갑 연결도, 거래 버튼도 없습니다.</p>
-      <div class="status">
+      <div class="status" role="status" aria-live="polite">
         <span id="badge" class="badge">불러오는 중…</span>
         <span id="readAt" class="readat"></span>
       </div>
@@ -144,7 +150,11 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>코드 <a href="https://github.com/sooohaaan/busan-scrubber-sto" target="_blank" rel="noopener">github.com/sooohaaan/busan-scrubber-sto</a> · 훅 프로그램 <a id="hookLink" target="_blank" rel="noopener"></a></p>
+    <nav class="footlinks" aria-label="더 보기">
+      <a href="https://github.com/sooohaaan/busan-scrubber-sto#readme" target="_blank" rel="noopener">프로젝트 설명 (README) ↗</a>
+      <a href="https://github.com/sooohaaan/busan-scrubber-sto" target="_blank" rel="noopener">코드 저장소 ↗</a>
+      <a href="#" id="hookLink" target="_blank" rel="noopener">훅 프로그램 (Explorer) ↗</a>
+    </nav>
     <p>devnet 시연입니다. 공개 RPC가 요청을 제한하면 마지막으로 저장한 현황을 보여 주고, 그 시각을 위에 표시합니다.</p>
     <p>1인 참가 · 코드와 문서는 AI 코딩 도구(Claude Code)로 생성했습니다.</p>
   </div>

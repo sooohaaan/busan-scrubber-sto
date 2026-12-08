@@ -61,7 +61,7 @@ const KIND_NOTE = {
 function render(d) {
   const t = d.token;
   $("tokenName").textContent = `${t.name ?? ""} (${t.symbol ?? ""}) · 총 ${Number(t.supply).toLocaleString("ko-KR")}개`;
-  $("hookLink").textContent = short(HOOK); $("hookLink").href = ex("address", HOOK);
+  $("hookLink").href = ex("address", HOOK);
 
   const feats = [
     [t.defaultFrozen, "lock", "KYC 통과자만 보유", "새 계좌는 동결 상태로 생기고, KYC 승인 때 동결을 풂 (Default Account State)"],
@@ -73,7 +73,7 @@ function render(d) {
   $("features").innerHTML = feats.map(([on, ic, name, d2]) => `<li class="feat"><span class="itile sm ${on ? "" : "r"}">${icon(ic)}</span><div><b>${esc(name)}</b><span class="d">${esc(d2)}</span></div>${on ? `<span class="tag g">${icon("check")}켜짐</span>` : `<span class="tag r">${icon("x")}꺼짐</span>`}</li>`).join("")
     + `<li class="feat"><span></span><div><a href="${ex("address", d.mint)}" target="_blank" rel="noopener">Explorer에서 토큰 보기 ↗</a></div></li>`;
 
-  $("meta").innerHTML = t.metadata.filter(([k]) => !OPS.includes(k)).map(([k, v]) => `<tr><td>${esc(NAMES[k] ?? k)}</td><td>${esc(fmtVal(k, v))}</td></tr>`).join("");
+  $("meta").innerHTML = t.metadata.filter(([k]) => !OPS.includes(k)).map(([k, v]) => `<tr><th scope="row">${esc(NAMES[k] ?? k)}</th><td>${esc(fmtVal(k, v))}</td></tr>`).join("");
 
   // 투자자: 체인의 투자자 기록 + 보유 계좌. 기록이 없는 시연 역할(국내 거주자)은 따로 표시
   const lim = d.config?.limits ?? [];
@@ -99,7 +99,7 @@ function render(d) {
   const approved = d.records.filter((r) => r.typeCode !== 0).length;
   $("sInv").textContent = `${approved}명`;
   $("sInvSub").textContent = `KYC 승인 투자자${blocked ? ` · 국내 ${blocked}명 차단` : ""}`;
-  $("investors").innerHTML = `<tr><th>투자자</th><th>유형</th><th>계좌</th><th class="r">보유</th><th>올해 누적 매수액 / 연간 한도</th><th></th></tr>` + rows.join("");
+  $("investors").innerHTML = `<tr><th>투자자</th><th>유형</th><th>계좌</th><th class="r">보유</th><th>올해 누적 매수액 / 연간 한도</th><th><span class="sr">투자자 기록 링크</span></th></tr>` + rows.join("");
   $("limitNote").textContent = d.config ? `한도는 체인의 설정 계정에서 읽음: 개당 ${d.config.price.toLocaleString("ko-KR")}원, 일반 ${won(lim[1])}, 적격 ${won(lim[2])}, 전문 ${won(lim[3])}. 1억 원은 국내 입법예고안을 옮긴 시연값입니다.` : "";
 
   const KIND_ICON = { "전송": "transfer", "KYC 승인": "kyc", "계좌 생성 (동결 상태)": "lock", "발행": "mint", "공시 기록": "doc", "데이터 기록": "finger", "투자 규칙 설정": "sliders", "토큰 생성": "spark" };
@@ -127,7 +127,7 @@ async function renderDistribution() {
   $("dist").innerHTML = `<tr><th>받는 사람</th><th class="r">보유</th><th class="r">받은 금액 (mUSDC)</th><th>체인 확인</th></tr>` + dist.payouts.map((p) => {
     const s = status?.[p.sig];
     const chk = status === null ? `<span class="tag">확인 못 함</span>` : s && !s.err ? `<span class="tag g">${icon("check")}확정</span>` : `<span class="tag r">없음</span>`;
-    return `<tr><td class="who">${esc(p.label)}</td><td class="r">${p.qty.toLocaleString("ko-KR")}개</td><td class="r amt">${(Number(p.amountMicro) / 1e6).toLocaleString("ko-KR")}</td><td>${chk} <a href="${p.link}" target="_blank" rel="noopener">↗</a></td></tr>`;
+    return `<tr><td class="who">${esc(p.label)}</td><td class="r">${p.qty.toLocaleString("ko-KR")}개</td><td class="r amt">${(Number(p.amountMicro) / 1e6).toLocaleString("ko-KR")}</td><td>${chk} <a class="ico-link" href="${p.link}" target="_blank" rel="noopener" aria-label="${esc(p.label)} 지급 거래 보기 (Explorer)">↗</a></td></tr>`;
   }).join("");
   const confirmed = status ? dist.payouts.filter((p) => status[p.sig] && !status[p.sig].err).length : null;
   $("sDist").textContent = n(total);
@@ -148,8 +148,9 @@ async function renderReport(d) {
     OPS.filter((k) => k in meta && k !== "data_month").map((k) => {
       const fileV = k === "data_status" ? rep.status : rep.values?.[k];
       const m = /^(-?\d+(?:\.\d+)?)/.exec(meta[k]);
+      if (k === "data_status") return `<tr><th scope="row">${esc(NAMES[k])}</th><td><span class="tag a">${esc(meta[k])}</span></td><td class="ok"></td></tr>`;
       const match = fileV !== undefined && (m ? Number(m[1]) === Number(fileV) : String(fileV) === meta[k]);
-      return `<tr><td>${esc(NAMES[k])}</td><td>${esc(fmtVal(k, meta[k]))}</td><td class="ok">${match ? "✓" : ""}</td></tr>`;
+      return `<tr><th scope="row">${esc(NAMES[k])}</th><td>${esc(fmtVal(k, meta[k]))}</td><td class="ok">${match ? `✓<span class="sr">보고서 파일 값과 같음</span>` : ""}</td></tr>`;
     }).join("");
   $("sHash").textContent = same ? "일치" : "불일치";
   $("sHash").parentElement.className = `stat ${same ? "g" : "r"}`;
@@ -210,6 +211,19 @@ function reveal() {
   const hdr = $("hdr");
   const onScroll = () => hdr.classList.toggle("scrolled", scrollY > 4);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  // 지금 보고 있는 구역을 상단 메뉴에 표시
+  const links = [...document.querySelectorAll(".nav a")];
+  const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+  const mark = () => {
+    const y = scrollY + innerHeight * 0.35;
+    let cur = -1; secs.forEach((s, i) => { if (s && s.offsetTop <= y) cur = i; });
+    links.forEach((a, i) => (i === cur ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+    if (cur >= 0 && matchMedia("(max-width: 63.99rem)").matches) {
+      const nav = links[cur].parentElement, a = links[cur];
+      if (a.offsetLeft < nav.scrollLeft || a.offsetLeft + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - 20 });
+    }
+  };
+  addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark();
   if (!document.documentElement.classList.contains("reveal-ready")) return;
   document.querySelectorAll(".reveal-words").forEach((el) => splitChars(el, { i: 0 }));
   const targets = [...document.querySelectorAll(".reveal-children > *, .reveal-words")];

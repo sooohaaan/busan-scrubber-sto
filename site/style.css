@@ -72,8 +72,28 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .chip { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--brand-50); color: var(--brand-700); font-size: 12px; font-weight: 700; }
 .nav { display: none; gap: 32px; white-space: nowrap; }
 .nav a { color: var(--ink-2); font-size: 15px; font-weight: 600; }
+.nav a[aria-current] { color: var(--brand-700); box-shadow: inset 0 -2px 0 var(--brand-600); }
 .nav a:hover { color: var(--ink); text-decoration: none; }
-@media (min-width: 64rem) { .nav { display: flex; } }
+@media (min-width: 64rem) { .nav { display: flex; } .nav a { display: inline-flex; align-items: center; height: 40px; } }
+/* 1024px 미만: 메뉴를 헤더 아래 가로 스크롤 줄로 */
+@media (max-width: 63.99rem) {
+  .hdr .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; row-gap: 0; }
+  .nav { display: flex; order: 3; width: calc(100% + 40px); margin: 0 -20px; padding: 0 20px; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { display: inline-flex; align-items: center; height: 44px; padding: 0 12px; font-size: 14px; }
+  .nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--brand-600); }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) { .nav { width: calc(100% + 96px); margin: 0 -48px; padding: 0 48px; } }
+/* 고정 헤더에 구역 제목이 가리지 않게 */
+.sec { scroll-margin-top: 48px; }
+/* 키보드 사용자를 위한 본문 바로가기 */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 16px; border-radius: 12px; background: var(--brand-700); color: #fff; font-weight: 700; }
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* 표·거래 줄의 작은 링크: 모양은 그대로, 누르는 영역만 24px 이상으로 */
+.acts a, .tbl a, .checks a, .lbl a, .foot a { padding-block: 5px; }
+.ico-link { display: inline-block; padding: 4px 8px !important; margin: -4px -4px; }
 
 /* ── 버튼: 알약, 라운드 = 높이 ÷ 2 ── */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color .15s, box-shadow .15s; }
@@ -161,9 +181,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* 표 */
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.kv td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.kv tr:last-child td { border-bottom: none; }
-.kv td:first-child { color: var(--ink-3); width: 36%; padding-right: 16px; }
+.kv td, .kv th { padding: 12px 0; text-align: left; font-weight: inherit; border-bottom: 1px solid var(--line); vertical-align: top; }
+.kv tr:last-child td, .kv tr:last-child th { border-bottom: none; }
+.kv th, .kv td:first-child { color: var(--ink-3); width: 36%; padding-right: 16px; }
 .kv td:nth-child(2) { color: var(--ink); font-weight: 600; word-break: break-all; }
 .kv td.ok { width: 28px; color: var(--ok-700); font-weight: 800; text-align: right; }
 .kv td.cap { color: var(--ink-3); font-size: 14px; font-weight: 400; width: auto; padding-top: 0; }
@@ -177,7 +197,7 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .tbl .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tbl .amt { color: var(--ink-strong); font-weight: 800; font-size: 17px; }
 .sub { display: block; font-size: 13px; color: var(--ink-3); font-weight: 400; }
-.scrollx { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.scrollx { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 /* 태그(알약) */
 .tag { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; background: var(--fill); color: var(--ink-2); }
@@ -219,6 +239,8 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; }
 /* 푸터 */
 .foot { padding: 48px 0 64px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
 .foot p + p { margin-top: 6px; }
+.footlinks { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 16px; }
+.footlinks a { font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; min-height: 32px; }
 
 @media (max-width: 40rem) {
   #investors { min-width: 640px; }
