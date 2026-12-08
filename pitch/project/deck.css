@@ -134,3 +134,10 @@ ul.list { font-size: 28px; line-height: 1.5; color: var(--body); display: flex; 
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 .in { animation: rise 520ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
 .cards.tight .card { padding: 24px 30px; gap: 8px; }
+
+/* 2026-12-08 3차: 빈 공간이 큰 장은 본문을 머리와 결론 줄 사이 가운데에, 표지 쪽 번호 숨김, 현장 활용성 카드 */
+.mid { margin-top: auto; }
+#cover::after { content: none; }
+.card .was { font-size: 26px; color: var(--muted); line-height: 1.5; }
+.card .now { font-size: 26px; color: var(--accent-lt); line-height: 1.5; font-weight: 600; }
+.card .stat { font-size: 56px; font-weight: 800; line-height: 1.05; letter-spacing: -1px; color: var(--teal); }
