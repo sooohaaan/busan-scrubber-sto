@@ -1,0 +1,203 @@
+
+> busan-scrubber-sto@0.1.0 demo
+> tsx scripts/demo.ts
+
+네트워크: http://127.0.0.1:8899 · 운영자 DNVR4kdEA38ZjVY47tCLM4o34wB9VeK2VLuMWLPk3jeV
+※ 모든 데이터는 시연 데이터입니다.
+
+━━━━ 장면 1 · 발행 (적격성 점검) ━━━━
+
+[발행 전 적격성 점검] 부산 스크러버 1호 · 자산보유자: 가칭 친환경선박 스타트업(주)
+  미달 │ 외부감사 대상  │ 기준 예 │ 입력값 아니오 → 외부감사 대상 법인이 아님
+  미달 │ 자산 총액    │ 기준 500억 원 이상 │ 입력값 30억 원 → 자산 총액이 기준에 못 미침
+  미달 │ 자본잠식률    │ 기준 50% 미만 │ 입력값 62% → 자본잠식률이 기준 이상
+  미달 │ 감사의견     │ 기준 적정 │ 입력값 한정 → 감사의견이 '적정'이 아님
+  미달 │ 의무 보유 계획 │ 기준 발행잔액의 5% 이상 │ 입력값 0% → 의무 보유 계획이 설정에 없거나 부족
+  (입력값은 모의 데이터. 실제 재무 확인이나 법률 검토를 대신하지 않음)
+  ✔ 기대대로 · 요건 미달 설정으로 발행: 기대 멈춤 / 실제 멈춤 (미달 5개)
+
+[발행 전 적격성 점검] 부산 스크러버 1호 · 자산보유자: 가칭 해양설비리스(주) (요건을 갖춘 제3자)
+  통과 │ 외부감사 대상  │ 기준 예 │ 입력값 예
+  통과 │ 자산 총액    │ 기준 500억 원 이상 │ 입력값 1,200억 원
+  통과 │ 자본잠식률    │ 기준 50% 미만 │ 입력값 0%
+  통과 │ 감사의견     │ 기준 적정 │ 입력값 적정
+  통과 │ 의무 보유 계획 │ 기준 발행잔액의 5% 이상 │ 입력값 5%
+  (입력값은 모의 데이터. 실제 재무 확인이나 법률 검토를 대신하지 않음)
+  ✔ 기대대로 · 요건 충족 설정 점검: 기대 통과 / 실제 통과
+
+[발행] 부산 스크러버 1호 (BSS1) · 총 100,000개 · 개당 10,000원
+  성공 · 토큰 생성 (기본 동결 · 전송 규칙 훅 · 회수 권한 · 메타데이터)
+    https://explorer.solana.com/tx/22Tt8ZXNL4NWkie7sbZ5w8KyqF9euLaSosTLMDQmxbvmWystoLtgvh6EAq2qKBf3aTdgQp6D8kJXaLmNuuv5EKmb?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 공시 정보 기록
+    https://explorer.solana.com/tx/dxGm5WwVBvJiMQ9ig16bEU1t1qo91bJjMFeK1xH8x3MD6TGY6pdkQzUtbAZkG65MbiKriSYjMFNmQDaV25yZwAa?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 투자 규칙 설정 (개당 10,000원, 연간 한도: 발행사 없음, 일반 1억 원, 적격 1억 원, 전문 없음)
+    https://explorer.solana.com/tx/4rDk9UenqLzTqZyReVyh2eiwDYRvrKtSdYbeFSZ4MtKEN9MMaJXmke7TGusDwuukVtCgi1YQVBs5tbQkYnrR6it7?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+
+[KYC 승인] 발행 기구(역외 SPC, 가칭)
+  성공 · 발행 기구(역외 SPC, 가칭) 계좌 생성 + 투자자 기록(발행사) + 동결 해제
+    https://explorer.solana.com/tx/4G8pyFkm6PxCNYo7LvDLRJvjKAokjpSW7RVMmSjb9xBUoy3X4hABUMwGYmQhFwQ6n8M5dvdmxeNccGPWj3cP6Po1?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 발행사 계좌로 100,000개 발행
+    https://explorer.solana.com/tx/4266kVH8ck1SGPcTroZ3ZhkZCvEwKUZfSiz9SVkJGPmJnL3zrHyoNY4AC916bwabhycGxdH9Um7mkzvjakCadVrs?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  토큰 주소: 4ekX7SF4kKcXFnZN9sRdJ6gp2Xfdocze6V82E5sii666
+    https://explorer.solana.com/address/4ekX7SF4kKcXFnZN9sRdJ6gp2Xfdocze6V82E5sii666?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+
+[켜진 규제 기능]
+  [v] KYC 통과자만 보유    ← 새 계좌는 동결 상태로 생성 (Default Account State)
+  [v] 투자 한도·미등록 차단   ← 전송마다 규칙 프로그램 호출 (Transfer Hook 4bjk…)
+  [v] 명령에 따른 회수      ← 지정 권한자가 회수 가능 (Permanent Delegate, 데모에서는 쓰지 않음)
+  [v] 발행 정보 공시       ← 기초자산·리스 조건·투자설명서 지문 (Metadata)
+  ✔ 기대대로 · 발행사 계좌로 전량 발행: 기대 100000 / 실제 100000
+
+━━━━ 장면 2 · KYC 차단 ━━━━
+  성공 · 투자자 A (싱가포르, 일반) 계좌 생성 (승인 전, 동결 상태)
+    https://explorer.solana.com/tx/2TV4of3hrR8WHmFn5iaZttJY7kVMTwbTE8rDfRRCAcHxa8RJsktXUvrVuYraP3h1h3iFQSqpdY7R6RsL5ojCxsJb?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 승인 전 투자자 A 계좌: 기대 동결 / 실제 동결
+  실패 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 500개 전송
+    https://explorer.solana.com/tx/3m4GxAoVce94vGsnVGQuA8pVzPKThyhYsJkZ9mWEbj2zf9TExHzuTeWn5QKXqwCogkrRFjgxSqd8K3wtmpUc3Dhn?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 미인증 A에게 전송: 기대 실패 / 실제 실패 (Error: Account is frozen)
+
+[KYC 승인] 투자자 A (싱가포르, 일반)
+  성공 · 투자자 A (싱가포르, 일반) 계좌 생성 + 투자자 기록(일반) + 동결 해제
+    https://explorer.solana.com/tx/44iSQQxCVGb7sT6zZesaAyY9bznkrTjzc9VaTv3WGfHtvfYUuXtc8vXQo7CJVccZY6CZcFZDXzag21a4XRs6vyL7?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · A KYC 승인 (계좌 + 투자자 기록 + 동결 해제): 기대 성공 / 실제 성공
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 500개 전송
+    https://explorer.solana.com/tx/8ZSDArdnihdCNDouc5eZoDEChs44b5ynsafwCmWoZcr4yjCToSi8RG8jUK5DiW5bWBWAtmkecqDXqmKyTodWA8c?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 승인 뒤 같은 전송: 기대 성공 / 실제 성공 (HOOK pass: 유형=일반 누적=5000000 이번=5000000 한도=100000000 (원, 2026년))
+
+[KYC 승인] 투자자 D (한국 거주, 일반)
+  승인 멈춤 · 거주지가 KR(국내)라서 승인하지 않음 — 국내 거주자 재판매 차단
+  ✔ 기대대로 · 국내 거주자 D 승인: 기대 멈춤 / 실제 멈춤 (거주지가 KR(국내)라서 승인하지 않음 — 국내 거주자 재판매 차단)
+
+━━━━ 장면 3 · 투자 한도 (일반 연 1억 원 = 10,000개) ━━━━
+
+[KYC 승인] 투자자 B (미국, 전문)
+  성공 · 투자자 B (미국, 전문) 계좌 생성 + 투자자 기록(전문) + 동결 해제
+    https://explorer.solana.com/tx/5focipiTP2mVE9zefHzxdkTDgJ2wq5yV5Z25ii7xnaSFPfm5rG1ZEqmpj6uTukRm4CLrn1iU58F8o5LLAngUmz2V?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+
+[KYC 승인] 투자자 C (일본, 일반)
+  성공 · 투자자 C (일본, 일반) 계좌 생성 + 투자자 기록(일반) + 동결 해제
+    https://explorer.solana.com/tx/oWuNY4wkuGPSwNMUHpPbiWqm2xh3kFu79r3WL5HYXDVi3KfhNTc3GtPSqUiTJYQm8nrmCSNTTSnXcq85wNaWh1w?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  실패 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 9,501개 전송
+    https://explorer.solana.com/tx/47MguUNAQK1qKM5KD6JLjx1oXXRR1hng5EcLiNk6R7EjaJDdAb2kWRHxtjcRwcGsTUYBaMYKUy7QdtbFY5c5e9RP?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 일반투자자 A가 한도를 넘게 매수 (누적 1억 5만 원): 기대 실패 / 실제 실패 (HOOK reject: 연간 한도 초과 유형=일반 누적=5000000 이번=95010000 한도=100000000 (원, 2026년))
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 B (미국, 전문) 9,501개 전송
+    https://explorer.solana.com/tx/YEZcRgcJDCmAZFkQ8ufthW7px7BCs9kDFmGYzvpD8zjKqdavchVB8GojGo9rKfZbZt785VG112rRpdxdE4n8HpL?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 전문투자자 B가 같은 수량 매수: 기대 성공 / 실제 성공 (HOOK pass: 유형=전문 누적=95010000 이번=95010000 한도=없음 (원, 2026년))
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 9,500개 전송
+    https://explorer.solana.com/tx/67SYwuXbPRKTqFZoKnXShjXUUXkrVX1fw3ayJtK9nGMJge5qPkdXjjtJwiBQZmDdjKi4bHJsemofMfY9pccH5yBa?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · A가 한도까지 매수 (누적 정확히 1억 원): 기대 성공 / 실제 성공 (HOOK pass: 유형=일반 누적=100000000 이번=95000000 한도=100000000 (원, 2026년))
+  ✔ 기대대로 · A의 체인 기록 누적액: 기대 100000000 / 실제 100000000
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 C (일본, 일반) 10,000개 전송
+    https://explorer.solana.com/tx/4pLdm856bRZsRsL1V5K1VMm7GWFFUgnxQoJ9VJyWDd5Du5AnDb4WvsaJtUMFxcX253d8hW86R1hRLxHJuViMNmHF?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 B (미국, 전문) 65,499개 전송
+    https://explorer.solana.com/tx/5VwxtUpB3Zk1r3dwt1TbEWz2P7R381JZzQCu61CP84PqLkTCsYyWFVKsrWp9ZKLnPkTGNmJLgqdewTEYbaq3MLSo?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 나머지 배정 (C 10,000 · B 65,499): 기대 성공 / 실제 성공
+  ✔ 기대대로 · 발행사 계좌에 남은 의무 보유분: 기대 5000 / 실제 5000
+
+━━━━ 장면 4 · 리스료 납입과 분배 ━━━━
+
+[준비] 모의 USDC (시연용) 만들기
+  성공 · 모의 USDC (시연용) 생성 + 선사 지갑에 1,000,000 발행
+    https://explorer.solana.com/tx/4L9wyVxN3fR2fNPQncgb8cWB6WrxenzLqp6ZWUyTZ8qF2GD5EhBPYYY8dsZ7AuYUcBeFZuvZA6L7hbZhXaz1WrpK?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+
+[리스료 분배] 부산 스크러버 1호 · never-paid회차
+  분배 멈춤 · 이 회차의 리스료가 아직 들어오지 않음
+  ✔ 기대대로 · 리스료가 안 들어온 회차 분배: 기대 멈춤 / 실제 멈춤 (이 회차의 리스료가 아직 들어오지 않음)
+
+[리스료 납입] 부산 스크러버 1호 · 2026-11회차
+  성공 · 선사 → 운영자(발행 기구 역할) 2026-11 리스료 4,800 mUSDC
+    https://explorer.solana.com/tx/Z6RCahySrgJ3XUqszrAj3K4bKVxaA973PL2r2fAzpjt9R3VAbgqDeStqSFm4uBFZuf51v6f3W1o2JekZHHxN1Kx?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 2026-11 리스료 입금 (선사 → 운영자): 기대 성공 / 실제 성공
+
+[리스료 분배] 부산 스크러버 1호 · 2026-11회차
+  들어온 리스료 4,800 mUSDC를 보유 수량 비율로 나눔 (끝수는 내림, 남은 끝수는 운영자 계좌에 남김)
+    발행 기구(역외 SPC, 가칭)        5,000개    5.00%  → 240 mUSDC
+    투자자 A (싱가포르, 일반)        10,000개   10.00%  → 480 mUSDC
+    투자자 B (미국, 전문)          75,000개   75.00%  → 3,600 mUSDC
+    투자자 C (일본, 일반)          10,000개   10.00%  → 480 mUSDC
+    합계 100,000개 100% → 4,800 mUSDC, 끝수 0
+  성공 · 발행 기구(역외 SPC, 가칭)에게 240 mUSDC
+    https://explorer.solana.com/tx/5WEwhHec7qBy5xNy5p6cbfZHvGabQdXxK5L1FtcBFPRVyaqfSfs82brJjQDTXqcYXs2YmEmUX7wiDfwdJQM65EGd?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 투자자 A (싱가포르, 일반)에게 480 mUSDC
+    https://explorer.solana.com/tx/3rQwzy67SWPraYeDfEk7kTw1AHSZQBaYNGRjK32sFV4YB2Bh7JY3paxT7b1fPMti2FLhCLifiaQP9gj9Na3W3Eh1?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 투자자 B (미국, 전문)에게 3,600 mUSDC
+    https://explorer.solana.com/tx/2Vy4qu8AuJ781H7b5H26XHg9KbuvWoQ8uPAexJdJ72rWuGknys8HGbmcYuaPM8cKUfykJJB1F87z8FwAMDRa8vww?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 투자자 C (일본, 일반)에게 480 mUSDC
+    https://explorer.solana.com/tx/3Sh9xesEeQjL96ue9X77QcdnsbKcvy58pW8wYpdjoDZT2qhkttra2MHzpxwKKPnH3KSX8ERCgGxvfzswoMgbpBty?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  검산: 들어온 금액 4,800 = 보낸 합계 4,800 + 남은 끝수 0 → 맞음
+  ✔ 기대대로 · 1차 분배 실행: 기대 성공 / 실제 성공 (보냄 4 · 건너뜀 0)
+  ✔ 기대대로 · A가 받은 금액 (10% × 4,800): 기대 480000000 / 실제 480000000 (mUSDC 최소 단위)
+  ✔ 기대대로 · 검산: 보낸 합계 + 끝수 = 들어온 금액: 기대 4800000000 / 실제 4800000000 (들어온 금액 4,800 = 보낸 합계 4,800 + 남은 끝수 0)
+
+[리스료 분배] 부산 스크러버 1호 · 2026-11회차
+  들어온 리스료 4,800 mUSDC를 보유 수량 비율로 나눔 (끝수는 내림, 남은 끝수는 운영자 계좌에 남김)
+    발행 기구(역외 SPC, 가칭)        5,000개    5.00%  → 240 mUSDC
+    투자자 A (싱가포르, 일반)        10,000개   10.00%  → 480 mUSDC
+    투자자 B (미국, 전문)          75,000개   75.00%  → 3,600 mUSDC
+    투자자 C (일본, 일반)          10,000개   10.00%  → 480 mUSDC
+    합계 100,000개 100% → 4,800 mUSDC, 끝수 0
+  건너뜀 · 발행 기구(역외 SPC, 가칭) (이미 받음)
+    https://explorer.solana.com/tx/5WEwhHec7qBy5xNy5p6cbfZHvGabQdXxK5L1FtcBFPRVyaqfSfs82brJjQDTXqcYXs2YmEmUX7wiDfwdJQM65EGd?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  건너뜀 · 투자자 A (싱가포르, 일반) (이미 받음)
+    https://explorer.solana.com/tx/3rQwzy67SWPraYeDfEk7kTw1AHSZQBaYNGRjK32sFV4YB2Bh7JY3paxT7b1fPMti2FLhCLifiaQP9gj9Na3W3Eh1?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  건너뜀 · 투자자 B (미국, 전문) (이미 받음)
+    https://explorer.solana.com/tx/2Vy4qu8AuJ781H7b5H26XHg9KbuvWoQ8uPAexJdJ72rWuGknys8HGbmcYuaPM8cKUfykJJB1F87z8FwAMDRa8vww?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  건너뜀 · 투자자 C (일본, 일반) (이미 받음)
+    https://explorer.solana.com/tx/3Sh9xesEeQjL96ue9X77QcdnsbKcvy58pW8wYpdjoDZT2qhkttra2MHzpxwKKPnH3KSX8ERCgGxvfzswoMgbpBty?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  검산: 들어온 금액 4,800 = 보낸 합계 4,800 + 남은 끝수 0 → 맞음
+  ✔ 기대대로 · 같은 회차를 다시 돌림 (두 번 지급 방지): 기대 보냄 0 / 실제 보냄 0 (건너뜀 4)
+
+━━━━ 장면 4-1 · 운항·배출 데이터 기록 ━━━━
+
+[운항·배출 데이터 기록] 2026-11 · 보고서 지문 ddf99ed00344eab7…
+    data_month = 2026-11
+    sox_reduction = 18.4 t (황산화물 저감량)
+    fuel_consumption = 1240 t (연료 소모량)
+    co2_emission = 3861.4 t (CO2 배출량)
+    scrubber_hours = 652 h (스크러버 가동 시간)
+    data_status = 미검증 잠정치
+  성공 · 2026-11 보고서 지문 메모(데이터 제공자 서명) + 기준 월
+    https://explorer.solana.com/tx/3Z4QNRf9KGCxGreiyVSTDmuagiHeRjPSVRqbztuNUBo6YrAL1ahgCevGZ4yNohgVzWjRgMAfTEreAYSAjnSyNG2D?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 2026-11 월간 값 기록 (1)
+    https://explorer.solana.com/tx/zFWWSdoD4CWe1GKfgDYhV2sz1qc7BAT2FD2CFPAYuEYVMqUP3DfAs57pCZKMoLWbLWpMVoztu7Ebxh5ot1m29FE?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 2026-11 월간 값 기록 (2)
+    https://explorer.solana.com/tx/d4nubg2oWjx6WbgbKXYE2V8bNkTUZFbwMzx4UpCiYTC2hdGsfo6tCg1ZsmTGpTTvt9L7rtFBXFdfkBhaH9W6Wka?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  토큰 정보: https://explorer.solana.com/address/4ekX7SF4kKcXFnZN9sRdJ6gp2Xfdocze6V82E5sii666?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 월간 값과 보고서 지문 기록: 기대 성공 / 실제 성공
+  ✔ 기대대로 · 체인 메모의 지문 = 저장소 보고서의 sha256: 기대 같음 / 실제 같음 (ddf99ed00344eab7…)
+  ✔ 기대대로 · 데이터 제공자 지갑이 함께 서명: 기대 예 / 실제 예
+
+━━━━ 장면 5 · 설정 파일만 바꿔 2호 발행 ━━━━
+
+[발행 전 적격성 점검] 부산 에너지절감 2호 · 자산보유자: 가칭 해양설비리스(주) (요건을 갖춘 제3자)
+  통과 │ 외부감사 대상  │ 기준 예 │ 입력값 예
+  통과 │ 자산 총액    │ 기준 500억 원 이상 │ 입력값 1,200억 원
+  통과 │ 자본잠식률    │ 기준 50% 미만 │ 입력값 0%
+  통과 │ 감사의견     │ 기준 적정 │ 입력값 적정
+  통과 │ 의무 보유 계획 │ 기준 발행잔액의 5% 이상 │ 입력값 5%
+  (입력값은 모의 데이터. 실제 재무 확인이나 법률 검토를 대신하지 않음)
+
+[발행] 부산 에너지절감 2호 (BSE2) · 총 30,000개 · 개당 10,000원
+  성공 · 토큰 생성 (기본 동결 · 전송 규칙 훅 · 회수 권한 · 메타데이터)
+    https://explorer.solana.com/tx/4Xygyb7eciPaVnVRTJnWjx9aVZxqTbsawMTr3NMaZfHvavKNZtjGwFTG1MpxzwTPYrirpdK4gd9SCgVXTUZ5XYNz?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 공시 정보 기록
+    https://explorer.solana.com/tx/3qnVaQ7uv2zwgaRU7Dsqu1UmNWo2bCRi6BuWkT7zNZ1ZduXSemfc8aTqDtub2kCrWPJoVLZqixtXo6woWAjqc13Y?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 투자 규칙 설정 (개당 10,000원, 연간 한도: 발행사 없음, 일반 1억 원, 적격 1억 원, 전문 없음)
+    https://explorer.solana.com/tx/3WFUVdQwpu9jbNMfyeEvp6zzngPh9Ttq8MhCm2575KMqSze5mPbSWMuGv1uXpRFfYNoKeBGwL6FJ18pFthaXieLQ?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+
+[KYC 승인] 발행 기구(역외 SPC, 가칭)
+  성공 · 발행 기구(역외 SPC, 가칭) 계좌 생성 + 투자자 기록(발행사) + 동결 해제
+    https://explorer.solana.com/tx/3zAy4P1pZk3uSWtbY3ZWX45bY7qpMUpFRG2UztyjePkexqzy7w4ivZoYfgWKrWFcvodtPdBTCiYUKnQjn83P5hJL?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 발행사 계좌로 30,000개 발행
+    https://explorer.solana.com/tx/3vQfPrt7vAxhyoRu36mmfP19gTV9Z5eV36GrB1ueDHs45ezy21EjALEDA7GqQipteZkY8cVR21CPuJYfHCbaW6Cz?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  토큰 주소: 8rSairVREEU5cn81LeUXwp8aJKiaV8FuxMV3R9Sc9URK
+    https://explorer.solana.com/address/8rSairVREEU5cn81LeUXwp8aJKiaV8FuxMV3R9Sc9URK?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+
+[켜진 규제 기능]
+  [v] KYC 통과자만 보유    ← 새 계좌는 동결 상태로 생성 (Default Account State)
+  [v] 투자 한도·미등록 차단   ← 전송마다 규칙 프로그램 호출 (Transfer Hook 4bjk…)
+  [v] 명령에 따른 회수      ← 지정 권한자가 회수 가능 (Permanent Delegate, 데모에서는 쓰지 않음)
+  [v] 발행 정보 공시       ← 기초자산·리스 조건·투자설명서 지문 (Metadata)
+  ✔ 기대대로 · 2호 발행: 기대 30000 / 실제 30000
+
+결과: 24/24 기대대로 · 15초

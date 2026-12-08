@@ -1,0 +1,17 @@
+[package]
+name = "busan_hook"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.79"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+# 테스트가 살아 있는지 확인하려고 한도 검사를 일부러 끈 빌드 (절대 배포하지 않음)
+disable-limit = []
+
+[dependencies]
+solana-program = "=1.18.26"
+spl-transfer-hook-interface = "0.6"
+spl-tlv-account-resolution = "0.6"

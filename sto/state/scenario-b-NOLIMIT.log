@@ -1,0 +1,76 @@
+=== 준비: 1호 발행, 투자자 A(일반)·B(전문) 승인 ===
+
+[발행] 부산 스크러버 1호 (BSS1) · 총 100,000개 · 개당 10,000원
+  성공 · 토큰 생성 (기본 동결 · 전송 규칙 훅 · 회수 권한 · 메타데이터)
+    https://explorer.solana.com/tx/5p2ePT8UWJ1KxkP1y6AND6roabcsZ8wyiPFMfAPuNgmo9K3gZe4ZxVQPLSwdmC2nVd41R6DGmDVozKQQBfdi4DFf?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 공시 정보 기록
+    https://explorer.solana.com/tx/7cZLzqekHhobHfPCE35f5HYP2v9WvDEGCxmXDLbUCnpA1cz884hiuaFsAGTwBein1hwjx5xJsWBVqjjcU62rUhK?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 투자 규칙 설정 (개당 10,000원, 연간 한도: 발행사 없음, 일반 1억 원, 적격 1억 원, 전문 없음)
+    https://explorer.solana.com/tx/kxt2hyrVw21QMattLLx2ChP72TAE5LgigvzqWRJLVYr8XkG6h3Bz9RgEeK5mr48trzBvbuy25mR6VV5mvAVcFus?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+
+[KYC 승인] 발행 기구(역외 SPC, 가칭)
+  성공 · 발행 기구(역외 SPC, 가칭) 계좌 생성 + 투자자 기록(발행사) + 동결 해제
+    https://explorer.solana.com/tx/5xhYwcGgnZpSxoebLiJKXF27dLzbJvnR2mj3Fa7Frygx5TfgTWiJG8UoxSYaXTH1EXNjy6GRHAnS2tCm3THN4A7U?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  성공 · 발행사 계좌로 100,000개 발행
+    https://explorer.solana.com/tx/5NVysYarhvqvUKvKcAKHQzprbM5YHAZDxETic883W1DozqnNu3jA6oMCm79Djor5RC94J3uAwQ9W1ubdkyBkaZXZ?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  토큰 주소: Evok7sgvgAyQfbFSs9qNHiCiZmTZH9yjzMu51J42RRNe
+    https://explorer.solana.com/address/Evok7sgvgAyQfbFSs9qNHiCiZmTZH9yjzMu51J42RRNe?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+
+[켜진 규제 기능]
+  [v] KYC 통과자만 보유    ← 새 계좌는 동결 상태로 생성 (Default Account State)
+  [v] 투자 한도·미등록 차단   ← 전송마다 규칙 프로그램 호출 (Transfer Hook 4bjk…)
+  [v] 명령에 따른 회수      ← 지정 권한자가 회수 가능 (Permanent Delegate, 데모에서는 쓰지 않음)
+  [v] 발행 정보 공시       ← 기초자산·리스 조건·투자설명서 지문 (Metadata)
+
+[KYC 승인] 투자자 A (싱가포르, 일반)
+  성공 · 투자자 A (싱가포르, 일반) 계좌 생성 + 투자자 기록(일반) + 동결 해제
+    https://explorer.solana.com/tx/fvXFvPmwMx76bYumiV3tX5VBBB6mWLqWjm1NMXdCqRo43ZXPWT3krMiK5Mrqr86myy6qsCEk5kNRTsQKAfuXQDV?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+
+[KYC 승인] 투자자 B (미국, 전문)
+  성공 · 투자자 B (미국, 전문) 계좌 생성 + 투자자 기록(전문) + 동결 해제
+    https://explorer.solana.com/tx/uu5kwCudftnvcfFJHoyW3TAiuTzwSdPtUyCxMUMAnZYXnAxBYHSBoyYK3NpVXRFK4CYbqJ6YSQrisUe5HkFvBCZ?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · KYC 승인 때 투자자 기록 생성 (A=일반): 기대 일반 / 실제 일반
+
+=== 1. 한도와 꼭 같은 금액 (일반 1억 원 = 10,000개) ===
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 10,000개 전송
+    https://explorer.solana.com/tx/bwAbTWQYSmq3NtR3bAHhVHbWbchg55wiT35DJG2u8gvtL7knzN1NXbz2wE5ogB9kfABkhhK9Em59f2ob9HvYNgT?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 일반투자자 A가 한도와 같은 금액 매수: 기대 성공 / 실제 성공 (HOOK pass: 유형=일반 누적=100000000 이번=100000000 한도=100000000 (원, 2026년))
+
+=== 2. 한도 +1개 (반드시 실패) ===
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 1개 전송
+    https://explorer.solana.com/tx/52pxJi6uKba4YAUSkVdoNN2dAZSGeGqj6PDwtzqqXXNCAEmddtSsN8S2j6Y4wBs6ouDKaS33gPYVe19c4Q1CbuZu?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✘ 기대와 다름 · 일반투자자 A가 한도 +1개 매수: 기대 실패 / 실제 성공 (HOOK pass: 유형=일반 누적=100010000 이번=10000 한도=100000000 (원, 2026년))
+  ✘ 기대와 다름 · 거절 뒤 A의 누적액 그대로: 기대 100000000 / 실제 100010000
+
+=== 3. 전문투자자는 같은 금액 이상도 통과 ===
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 B (미국, 전문) 20,000개 전송
+    https://explorer.solana.com/tx/467aqc5GvZvtnhx1awswVhpFGXBiopMVGSDdFuc3QpQ9mz6FhJKxTLbXKPhtnTH1HZ8yNrDmoXKWtrH9wYxvoa4T?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 전문투자자 B가 2억 원어치 매수: 기대 성공 / 실제 성공 (HOOK pass: 유형=전문 누적=200000000 이번=200000000 한도=없음 (원, 2026년))
+
+=== 4. 미등록 수신자 (반드시 실패) ===
+  성공 · 투자자 C 동결만 해제 (투자자 기록 없음, 시험용)
+    https://explorer.solana.com/tx/2ZDjDjG2P6HVceMZqoKPEN6QgdYX94Zf1R5F9AXzzwh16K9XC8bDaSvgnYCBzginxLhR2BWtWCJ9FEMr93e5jteJ?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  실패 · 발행 기구(역외 SPC, 가칭) → 투자자 C (일본, 일반) 100개 전송
+    https://explorer.solana.com/tx/52VfkPcnZnYBQAup8EiSzspZwGtuBcwq6F7p7mZvMU5dJ4urzrvRxRTu6S8AjHVSbEi9obeuW1ECeF3Jv2QQWrzd?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 동결은 풀렸지만 기록이 없는 C에게 전송: 기대 실패 / 실제 실패 (HOOK reject: 미등록 수신자 CMvbBS1q6UciZhyVCnx9k7svUrNR4BUVvur5vwCXFCBX)
+
+=== 5. 잘못된 투자자 유형 (반드시 실패) ===
+  실패 · 투자자 C를 유형 코드 7로 등록 시도
+    https://explorer.solana.com/tx/4ekgyXy9G3wQpCMk4Ps5njiAFYUJJaeakm76n9JafSA8FCn7x5kJZzbNqKLpB3GYJAj559p6bKMWSRGsF73vUNbY?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 존재하지 않는 유형으로 등록: 기대 실패 / 실제 실패 (HOOK error: 잘못된 투자자 유형 코드 7)
+
+=== 6. 훅 직접 호출 (반드시 실패) ===
+  실패 · 훅의 전송 검사 명령을 직접 호출
+    https://explorer.solana.com/tx/u2EqTNRPUqarAxbm1tYMn6QSgG4iPDczFMM54ziF74rVWjPSZFFUY1WtxF7mdmf1Jnf5fffSQCxDRyrfioaxmdA?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · 전송 없이 훅만 호출: 기대 실패 / 실제 실패 (HOOK reject: 실제 전송 중이 아님 (훅을 직접 호출할 수 없음))
+
+=== 7. 투자자끼리 거래도 받는 쪽 한도에 셈 ===
+  성공 · 투자자 B (미국, 전문) → 투자자 A (싱가포르, 일반) 1개 전송
+    https://explorer.solana.com/tx/428hqNKEZoWoDDvzQSC1YxjU37evx3tqZKNVuLdNfxugGqRsXbXtaDsD93U6AE8192jjNnU16LruemsHGLr8QbZN?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✘ 기대와 다름 · B → A 1개 (A는 이미 한도): 기대 실패 / 실제 성공 (HOOK pass: 유형=일반 누적=100020000 이번=10000 한도=100000000 (원, 2026년))
+  성공 · 투자자 A (싱가포르, 일반) → 투자자 B (미국, 전문) 500개 전송
+    https://explorer.solana.com/tx/3Kptg67fiGNzrPGc3MQG3HqPbkmNkidvB7nzNtLg5f6AxoAQiiYdo4W4MWJx3WioKhPB5p4UtcNhF6nivohAuu13?cluster=custom&customUrl=http%3A%2F%2F127.0.0.1%3A8899
+  ✔ 기대대로 · A → B 500개 (B는 전문): 기대 성공 / 실제 성공 (HOOK pass: 유형=전문 누적=205000000 이번=5000000 한도=없음 (원, 2026년))
+  ✔ 기대대로 · B의 누적액 = 2억 500만 원: 기대 205000000 / 실제 205000000
+
+결과: 8/11 기대대로 — 기대와 다른 항목이 있음

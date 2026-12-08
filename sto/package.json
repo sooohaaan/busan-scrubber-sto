@@ -1,0 +1,25 @@
+{
+  "name": "busan-scrubber-sto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "issue": "tsx scripts/issue.ts",
+    "kyc": "tsx scripts/kyc.ts",
+    "transfer": "tsx scripts/transfer.ts",
+    "scenario:a": "tsx scripts/scenario-a.ts",
+    "scenario:b": "tsx scripts/scenario-b.ts",
+    "demo": "tsx scripts/demo.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.15",
+    "@solana/spl-token-metadata": "^0.1.6",
+    "@solana/web3.js": "^1.99.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

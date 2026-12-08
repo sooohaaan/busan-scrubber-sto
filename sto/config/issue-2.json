@@ -1,0 +1,46 @@
+{
+  "id": "issue-2",
+  "token": {
+    "name": "부산 에너지절감 2호",
+    "symbol": "BSE2",
+    "uri": "",
+    "decimals": 0,
+    "totalSupply": 30000,
+    "unitPriceKRW": 10000
+  },
+  "asset": {
+    "kind": "에너지절감장치 리스",
+    "description": "선박 1척에 설치한 에너지절감장치의 리스 채권. 연료를 덜 쓰게 하는 장치라 배출 데이터가 절감액과 이어짐(확장 제안)",
+    "leaseTerms": "3년, 월 리스료 고정, 선사가 운영자 지갑으로 모의 USDC 납입",
+    "prospectusFile": "data/prospectus-2.md"
+  },
+  "assetHolder": {
+    "name": "가칭 해양설비리스(주) (요건을 갖춘 제3자)",
+    "externalAudit": true,
+    "totalAssetsKRW": 120000000000,
+    "capitalImpairmentRate": 0.0,
+    "auditOpinion": "적정",
+    "retentionPlanPct": 5
+  },
+  "rules": {
+    "minTotalAssetsKRW": 50000000000,
+    "maxCapitalImpairmentRate": 0.5,
+    "requiredAuditOpinion": "적정",
+    "minRetentionPct": 5
+  },
+  "issuer": "issuer",
+  "notice": "시연 데이터. 실제 상품이 아닙니다.",
+  "investmentRules": {
+    "_note": "유형별 연간 매수 한도(원). null = 한도 없음. 일반 1억 원은 국내 장외거래소 일반투자자 규칙(입법예고안)을 옮긴 예시 값. 적격 한도는 근거를 조사하지 않아 일반과 같게 둠",
+    "limitsKRW": {
+      "발행사": null,
+      "일반": 100000000,
+      "적격": 100000000,
+      "전문": null
+    }
+  },
+  "lease": {
+    "_note": "월 리스료(모의 USDC). 가상의 숫자. 실제로는 발행 기구의 비용·수수료·세금이 먼저 빠지지만 데모에서는 떼는 것이 없다고 가정",
+    "monthlyUSDC": 1500
+  }
+}

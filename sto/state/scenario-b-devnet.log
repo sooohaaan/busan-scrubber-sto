@@ -1,0 +1,94 @@
+=== 준비: 1호 발행, 투자자 A(일반)·B(전문) 승인 ===
+
+[발행] 부산 스크러버 1호 (BSS1) · 총 100,000개 · 개당 10,000원
+  성공 · 토큰 생성 (기본 동결 · 전송 규칙 훅 · 회수 권한 · 메타데이터)
+    https://explorer.solana.com/tx/2EFa2Mvk9jS5HGfrNDnJmYfWj6v3RoR4N5EN3fdGAKQVnh82mDRFyFWf5zJid3paXRXyhArcGowi6iJDAY9AQS5s?cluster=devnet
+  성공 · 공시 정보 기록
+    https://explorer.solana.com/tx/R8SjJubos5yCNFvsWuzG16rrrtoyQw87KWPP27To6kPdxEpUH5QqJJ8ainYuhiYym3geTHCDoa4fXKARcEAMkBa?cluster=devnet
+  성공 · 투자 규칙 설정 (개당 10,000원, 연간 한도: 발행사 없음, 일반 1억 원, 적격 1억 원, 전문 없음)
+    https://explorer.solana.com/tx/cqVMZpt7ttJz6PtjWXa6iFZZMjanAJffe3jf8HXixsfeV3E4Xz83kcE4cNYDvZJuXa6YNTPQK3L4uKnx68Ao9EF?cluster=devnet
+
+[KYC 승인] 발행 기구(역외 SPC, 가칭)
+  성공 · 발행 기구(역외 SPC, 가칭) 계좌 생성 + 투자자 기록(발행사) + 동결 해제
+    https://explorer.solana.com/tx/4gfiE7phB5AbpRhdxJLzzZExaWLjDeqCebpgvShLboURgPf57bW57tXSrzyWnHtvbcdeB6M2t5ednNuA9431bNtp?cluster=devnet
+  성공 · 발행사 계좌로 100,000개 발행
+    https://explorer.solana.com/tx/ZxTRc1i5mryLNZHCzdKHSt2cP1N3P5VKSUnWcA1SxyXVYcugPeNKjTcAVkJxmatrLJCMyFXJRAjYkDGCUs9T9Hz?cluster=devnet
+  토큰 주소: 5PeZWUBfShqStAxoATZnXw1kRfYvah3JxggT8HeQsCGM
+    https://explorer.solana.com/address/5PeZWUBfShqStAxoATZnXw1kRfYvah3JxggT8HeQsCGM?cluster=devnet
+
+[켜진 규제 기능]
+  [v] KYC 통과자만 보유    ← 새 계좌는 동결 상태로 생성 (Default Account State)
+  [v] 투자 한도·미등록 차단   ← 전송마다 규칙 프로그램 호출 (Transfer Hook 4bjk…)
+  [v] 명령에 따른 회수      ← 지정 권한자가 회수 가능 (Permanent Delegate, 데모에서는 쓰지 않음)
+  [v] 발행 정보 공시       ← 기초자산·리스 조건·투자설명서 지문 (Metadata)
+
+[KYC 승인] 투자자 A (싱가포르, 일반)
+  성공 · 투자자 A (싱가포르, 일반) 계좌 생성 + 투자자 기록(일반) + 동결 해제
+    https://explorer.solana.com/tx/3EB7oPY9RGuTnQQZ5mF29osbawW9GgKwEbpfAWzHf2uRRi1LCeP3PRjKrAaMZMLFcRHAgKAPNXUSXx8AU4thTHzo?cluster=devnet
+
+[KYC 승인] 투자자 B (미국, 전문)
+  성공 · 투자자 B (미국, 전문) 계좌 생성 + 투자자 기록(전문) + 동결 해제
+    https://explorer.solana.com/tx/4rZJHmf39aMG9J5fzGXHG8vxo6uuktjL2EncaJNW6n78WGec686ShseNuF72YDmpE74xT4P5ptM2hsoMeb1Qe3CG?cluster=devnet
+  ✔ 기대대로 · KYC 승인 때 투자자 기록 생성 (A=일반): 기대 일반 / 실제 일반
+
+=== 1. 한도와 꼭 같은 금액 (일반 1억 원 = 10,000개) ===
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 10,000개 전송
+    https://explorer.solana.com/tx/2fgktD8gPAt4nNndc3e1oEGh2QGpmz3mgMx8wHgX3a7dzHLm7J1MP4PAN1Ti7m7a6gTm14gPyvXd5nUAKJQPZoMC?cluster=devnet
+  ✔ 기대대로 · 일반투자자 A가 한도와 같은 금액 매수: 기대 성공 / 실제 성공 (HOOK pass: 유형=일반 누적=100000000 이번=100000000 한도=100000000 (원, 2026년))
+
+=== 2. 한도 +1개 (반드시 실패) ===
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+ws error: Unexpected server response: 429
+  실패 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 1개 전송
+    https://explorer.solana.com/tx/3bCt2LgYr8UoZRZwcF9S6q2mzjRpjLkVaArGzcRZAdtgLq2AdgNHxgnssjKdNZFb8kzExrJW2UyPGhNEAv7Rg6Ar?cluster=devnet
+  ✔ 기대대로 · 일반투자자 A가 한도 +1개 매수: 기대 실패 / 실제 실패 (HOOK reject: 연간 한도 초과 유형=일반 누적=100000000 이번=10000 한도=100000000 (원, 2026년))
+  ✔ 기대대로 · 거절 뒤 A의 누적액 그대로: 기대 100000000 / 실제 100000000
+
+=== 3. 전문투자자는 같은 금액 이상도 통과 ===
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 B (미국, 전문) 20,000개 전송
+    https://explorer.solana.com/tx/5eJe8BqfZNo1Z7JnGUZNXBhoytqn8PA3d9Q2qDNkQXyUFwhNbrywCwD7tJcQ8G9roP1B26EoCXXYFH7NM2vEkBjw?cluster=devnet
+  ✔ 기대대로 · 전문투자자 B가 2억 원어치 매수: 기대 성공 / 실제 성공 (HOOK pass: 유형=전문 누적=200000000 이번=200000000 한도=없음 (원, 2026년))
+
+=== 4. 미등록 수신자 (반드시 실패) ===
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 투자자 C 동결만 해제 (투자자 기록 없음, 시험용)
+    https://explorer.solana.com/tx/3iazJGrJzygUffbwZUChQfTNHmz7Jqyr6qisD6gAvNiKt3QWs7wEoPH4rjRLFkBM3jLmzAy5xz1DSFXYwib8DxGF?cluster=devnet
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+ws error: Unexpected server response: 429
+  실패 · 발행 기구(역외 SPC, 가칭) → 투자자 C (일본, 일반) 100개 전송
+    https://explorer.solana.com/tx/2M9pnGN13ckwP7Y9BvJDyG2V8LgW1RfTmNbLxKbVd8wsBaLT4zrxCcP64dvcXpd7H2f6o35Vs932cr7868rC9pGo?cluster=devnet
+  ✔ 기대대로 · 동결은 풀렸지만 기록이 없는 C에게 전송: 기대 실패 / 실제 실패 (HOOK reject: 미등록 수신자 CMvbBS1q6UciZhyVCnx9k7svUrNR4BUVvur5vwCXFCBX)
+
+=== 5. 잘못된 투자자 유형 (반드시 실패) ===
+  실패 · 투자자 C를 유형 코드 7로 등록 시도
+    https://explorer.solana.com/tx/2UbtP5BtseUsQguMzo293AvUB5k8W6P8Uzd4PiKpBnFbMVojNENWyNNE7j5ZpEqnF2rCyfbPRv8aVN98jWyM3aGq?cluster=devnet
+  ✔ 기대대로 · 존재하지 않는 유형으로 등록: 기대 실패 / 실제 실패 (HOOK error: 잘못된 투자자 유형 코드 7)
+
+=== 6. 훅 직접 호출 (반드시 실패) ===
+  실패 · 훅의 전송 검사 명령을 직접 호출
+    https://explorer.solana.com/tx/7ZTtoWXqjgQ3xZaZD5BSN96kNWYPyJrdjZHacRu3aJ4c6XFeJtGXMdL5giReubV3ZMsE9sBe89QwE6AsSqZojCo?cluster=devnet
+  ✔ 기대대로 · 전송 없이 훅만 호출: 기대 실패 / 실제 실패 (HOOK reject: 실제 전송 중이 아님 (훅을 직접 호출할 수 없음))
+
+=== 7. 투자자끼리 거래도 받는 쪽 한도에 셈 ===
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  실패 · 투자자 B (미국, 전문) → 투자자 A (싱가포르, 일반) 1개 전송
+    https://explorer.solana.com/tx/AsxQoGXtQXp1vh3xbEWbmsn4m5S1S5aRzJmVwTyesWomoiSvjaCK3Qi8qiJdwJ8aijkdEYGoHuTCewrcQMT9AAT?cluster=devnet
+  ✔ 기대대로 · B → A 1개 (A는 이미 한도): 기대 실패 / 실제 실패 (HOOK reject: 연간 한도 초과 유형=일반 누적=100000000 이번=10000 한도=100000000 (원, 2026년))
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 투자자 A (싱가포르, 일반) → 투자자 B (미국, 전문) 500개 전송
+    https://explorer.solana.com/tx/28d5VFtjnqXDMu8St1GFGrxS82RrqDG9WoQSJRk3VcdknEYUehXo9zAYhLu7uFCS8VmnCi7f33FkhJjmGihh1ARR?cluster=devnet
+  ✔ 기대대로 · A → B 500개 (B는 전문): 기대 성공 / 실제 성공 (HOOK pass: 유형=전문 누적=205000000 이번=5000000 한도=없음 (원, 2026년))
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  ✔ 기대대로 · B의 누적액 = 2억 500만 원: 기대 205000000 / 실제 205000000
+
+결과: 11/11 기대대로

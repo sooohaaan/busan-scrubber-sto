@@ -1,0 +1,11 @@
+{
+  "_notice": "시연 데이터. 실제 인물이 아닙니다. 체인에는 지갑 주소와 유형만 올리고, 이 파일(지갑과 사람을 잇는 표)은 운영자가 체인 밖에서 보관한다는 가정입니다.",
+  "blockedResidence": ["KR"],
+  "investors": [
+    { "id": "issuer",     "label": "발행 기구(역외 SPC, 가칭)", "residence": "SG", "type": "발행사" },
+    { "id": "inv-sg-gen", "label": "투자자 A (싱가포르, 일반)", "residence": "SG", "type": "일반" },
+    { "id": "inv-us-pro", "label": "투자자 B (미국, 전문)",     "residence": "US", "type": "전문" },
+    { "id": "inv-jp-gen", "label": "투자자 C (일본, 일반)",     "residence": "JP", "type": "일반" },
+    { "id": "inv-kr-gen", "label": "투자자 D (한국 거주, 일반)", "residence": "KR", "type": "일반" }
+  ]
+}

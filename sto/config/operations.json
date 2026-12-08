@@ -1,0 +1,38 @@
+{
+  "_notice": "시연 데이터. 모의 USDC는 실제 USDC가 아니며 가치가 없습니다.",
+  "usdc": {
+    "name": "모의 USDC (시연용)",
+    "symbol": "mUSDC",
+    "decimals": 6,
+    "initialSupplyToShipowner": 1000000
+  },
+  "roles": {
+    "shipowner": "선사(리스 이용자, 가칭)",
+    "dataProvider": "운항·배출 데이터 제공자(가칭)"
+  },
+  "monitoring": {
+    "_note": "매달 고치는 칸의 이름과 단위. 해운 데이터를 다루는 쪽의 권고에 따라 바꿀 수 있음(3-4절 3번)",
+    "fields": [
+      {
+        "key": "sox_reduction",
+        "label": "황산화물 저감량",
+        "unit": "t"
+      },
+      {
+        "key": "fuel_consumption",
+        "label": "연료 소모량",
+        "unit": "t"
+      },
+      {
+        "key": "co2_emission",
+        "label": "CO2 배출량",
+        "unit": "t"
+      },
+      {
+        "key": "scrubber_hours",
+        "label": "스크러버 가동 시간",
+        "unit": "h"
+      }
+    ]
+  }
+}

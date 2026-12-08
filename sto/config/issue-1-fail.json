@@ -1,0 +1,46 @@
+{
+  "id": "issue-1-fail",
+  "token": {
+    "name": "부산 스크러버 1호",
+    "symbol": "BSS1",
+    "uri": "",
+    "decimals": 0,
+    "totalSupply": 100000,
+    "unitPriceKRW": 10000
+  },
+  "asset": {
+    "kind": "스크러버(탈황장치) 리스",
+    "description": "벌크선 1척에 설치한 스크러버(탈황장치)의 리스 채권. 수익은 리스료뿐",
+    "leaseTerms": "5년, 월 리스료 고정, 선사가 운영자 지갑으로 모의 USDC 납입",
+    "prospectusFile": "data/prospectus-1.md"
+  },
+  "assetHolder": {
+    "name": "가칭 친환경선박 스타트업(주)",
+    "externalAudit": false,
+    "totalAssetsKRW": 3000000000,
+    "capitalImpairmentRate": 0.62,
+    "auditOpinion": "한정",
+    "retentionPlanPct": 0
+  },
+  "rules": {
+    "minTotalAssetsKRW": 50000000000,
+    "maxCapitalImpairmentRate": 0.5,
+    "requiredAuditOpinion": "적정",
+    "minRetentionPct": 5
+  },
+  "issuer": "issuer",
+  "notice": "시연 데이터. 실제 상품이 아닙니다.",
+  "investmentRules": {
+    "_note": "유형별 연간 매수 한도(원). null = 한도 없음. 일반 1억 원은 국내 장외거래소 일반투자자 규칙(입법예고안)을 옮긴 예시 값. 적격 한도는 근거를 조사하지 않아 일반과 같게 둠",
+    "limitsKRW": {
+      "발행사": null,
+      "일반": 100000000,
+      "적격": 100000000,
+      "전문": null
+    }
+  },
+  "lease": {
+    "_note": "월 리스료(모의 USDC). 가상의 숫자. 실제로는 발행 기구의 비용·수수료·세금이 먼저 빠지지만 데모에서는 떼는 것이 없다고 가정",
+    "monthlyUSDC": 4800
+  }
+}

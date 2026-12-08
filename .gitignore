@@ -1,0 +1,31 @@
+# 의존성·빌드 결과
+node_modules/
+**/target/
+*.so
+
+# 비밀 키 (devnet 시연용이라도 공개하지 않음)
+.keys/
+*-keypair.json
+id.json
+
+# 실행 원본 (결과와 링크는 docs/에 정리됨)
+sto/state/*.json
+spike/tmp/
+
+# 내부 조사·전략 메모 (제출물 아님)
+reports/
+research_notes/
+brainstorming-notes.md
+host-problems.md
+hosts-research.md
+scope-and-demo.md
+hackathon-overview.md
+조사 흐름도.html
+
+# 기타
+.DS_Store
+.claude/
+.env*
+
+# 제출 준비 메모
+docs/제출 폼 초안.md

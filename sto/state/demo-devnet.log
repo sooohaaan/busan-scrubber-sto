@@ -1,0 +1,254 @@
+
+> busan-scrubber-sto@0.1.0 demo
+> tsx scripts/demo.ts
+
+네트워크: https://api.devnet.solana.com · 운영자 DNVR4kdEA38ZjVY47tCLM4o34wB9VeK2VLuMWLPk3jeV
+※ 모든 데이터는 시연 데이터입니다.
+
+━━━━ 장면 1 · 발행 (적격성 점검) ━━━━
+
+[발행 전 적격성 점검] 부산 스크러버 1호 · 자산보유자: 가칭 친환경선박 스타트업(주)
+  미달 │ 외부감사 대상  │ 기준 예 │ 입력값 아니오 → 외부감사 대상 법인이 아님
+  미달 │ 자산 총액    │ 기준 500억 원 이상 │ 입력값 30억 원 → 자산 총액이 기준에 못 미침
+  미달 │ 자본잠식률    │ 기준 50% 미만 │ 입력값 62% → 자본잠식률이 기준 이상
+  미달 │ 감사의견     │ 기준 적정 │ 입력값 한정 → 감사의견이 '적정'이 아님
+  미달 │ 의무 보유 계획 │ 기준 발행잔액의 5% 이상 │ 입력값 0% → 의무 보유 계획이 설정에 없거나 부족
+  (입력값은 모의 데이터. 실제 재무 확인이나 법률 검토를 대신하지 않음)
+  ✔ 기대대로 · 요건 미달 설정으로 발행: 기대 멈춤 / 실제 멈춤 (미달 5개)
+
+[발행 전 적격성 점검] 부산 스크러버 1호 · 자산보유자: 가칭 해양설비리스(주) (요건을 갖춘 제3자)
+  통과 │ 외부감사 대상  │ 기준 예 │ 입력값 예
+  통과 │ 자산 총액    │ 기준 500억 원 이상 │ 입력값 1,200억 원
+  통과 │ 자본잠식률    │ 기준 50% 미만 │ 입력값 0%
+  통과 │ 감사의견     │ 기준 적정 │ 입력값 적정
+  통과 │ 의무 보유 계획 │ 기준 발행잔액의 5% 이상 │ 입력값 5%
+  (입력값은 모의 데이터. 실제 재무 확인이나 법률 검토를 대신하지 않음)
+  ✔ 기대대로 · 요건 충족 설정 점검: 기대 통과 / 실제 통과
+
+[발행] 부산 스크러버 1호 (BSS1) · 총 100,000개 · 개당 10,000원
+  성공 · 토큰 생성 (기본 동결 · 전송 규칙 훅 · 회수 권한 · 메타데이터)
+    https://explorer.solana.com/tx/2b5KCeEJC45e3NTL3bFdi6mJxLdztFHpWHvH4Z8nWNcwecw6CAuhKBvMMzsfFgkY7GTbkCH6FzP2VAAuJe7Bdywh?cluster=devnet
+  성공 · 공시 정보 기록
+    https://explorer.solana.com/tx/24ENjewWwzaRSHuSU4PM6QZZ69qgXZCrdvDbRBkSHiyth6Ck5jUszpfw21HfsA3ZHxjranqdGKibBkcd1qpLDoPc?cluster=devnet
+  성공 · 투자 규칙 설정 (개당 10,000원, 연간 한도: 발행사 없음, 일반 1억 원, 적격 1억 원, 전문 없음)
+    https://explorer.solana.com/tx/4D15tE8NdSEBq1B6TZBemdgKSGYU8KakrzLeQ4AUTyv5DbVTy9MXSbt8qG4bHuaT4XfVxoo4khhxKNgP5VnX9phN?cluster=devnet
+
+[KYC 승인] 발행 기구(역외 SPC, 가칭)
+  성공 · 발행 기구(역외 SPC, 가칭) 계좌 생성 + 투자자 기록(발행사) + 동결 해제
+    https://explorer.solana.com/tx/4MzK4NAQEiiapgSzVdKeNFWWSdHTyU3p9JZrR6WyWXggqMUr18nipciWqUJFn6Lsy5V5RVzjGtMmhNbrFZEUd41q?cluster=devnet
+  성공 · 발행사 계좌로 100,000개 발행
+    https://explorer.solana.com/tx/3kkasH3br9tTZ7i5ignvKciYtJY5Q7Qof9EsctrvXQWCqpUQ1WLiy5gf26xpmaywdkd2bdFZMP8Mn1iiyLU3kcS2?cluster=devnet
+  토큰 주소: 77xEQtE83S4jJvGwGH72GgHjLDKBJYqhaJpWqSHwG3mk
+    https://explorer.solana.com/address/77xEQtE83S4jJvGwGH72GgHjLDKBJYqhaJpWqSHwG3mk?cluster=devnet
+
+[켜진 규제 기능]
+  [v] KYC 통과자만 보유    ← 새 계좌는 동결 상태로 생성 (Default Account State)
+  [v] 투자 한도·미등록 차단   ← 전송마다 규칙 프로그램 호출 (Transfer Hook 4bjk…)
+  [v] 명령에 따른 회수      ← 지정 권한자가 회수 가능 (Permanent Delegate, 데모에서는 쓰지 않음)
+  [v] 발행 정보 공시       ← 기초자산·리스 조건·투자설명서 지문 (Metadata)
+  ✔ 기대대로 · 발행사 계좌로 전량 발행: 기대 100000 / 실제 100000
+
+━━━━ 장면 2 · KYC 차단 ━━━━
+  성공 · 투자자 A (싱가포르, 일반) 계좌 생성 (승인 전, 동결 상태)
+    https://explorer.solana.com/tx/2s6CN4ig7fntK5drCWeYaJYcKjMWZNeqqkX1WXb6cwTbd2Geb7YtnxSHVbh5KsKEpF1UD3M39rF3nd9XgHcNegmb?cluster=devnet
+  ✔ 기대대로 · 승인 전 투자자 A 계좌: 기대 동결 / 실제 동결
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 2000ms delay...
+  실패 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 500개 전송
+    https://explorer.solana.com/tx/qjELf4iD4XAqA4H2Y8c8xQ2hHgZwzfA2qBTPfr76CYQtPWVEsRfyE92xGwvQub6aXtn8k4LGowHpUjvEBZ5puYV?cluster=devnet
+  ✔ 기대대로 · 미인증 A에게 전송: 기대 실패 / 실제 실패 (Error: Account is frozen)
+
+[KYC 승인] 투자자 A (싱가포르, 일반)
+  성공 · 투자자 A (싱가포르, 일반) 계좌 생성 + 투자자 기록(일반) + 동결 해제
+    https://explorer.solana.com/tx/A4Y2UPRKkxiEYUc1TfYyzZwAF45HgQdMyLG9vKcU14E8GJPJRWF66MTMRqUQyNY9Ppgt3XaHNytNSj9CEGMu8Gj?cluster=devnet
+  ✔ 기대대로 · A KYC 승인 (계좌 + 투자자 기록 + 동결 해제): 기대 성공 / 실제 성공
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 500개 전송
+    https://explorer.solana.com/tx/3snZ8Z8niioyzd93erzrctVq2ooMvbn43gkEp8GwCU7r81axygvsMMRGwVRdxL4WsARZLz1h1FfRHW4VydNv6nBw?cluster=devnet
+  ✔ 기대대로 · 승인 뒤 같은 전송: 기대 성공 / 실제 성공 (HOOK pass: 유형=일반 누적=5000000 이번=5000000 한도=100000000 (원, 2026년))
+
+[KYC 승인] 투자자 D (한국 거주, 일반)
+  승인 멈춤 · 거주지가 KR(국내)라서 승인하지 않음 — 국내 거주자 재판매 차단
+  ✔ 기대대로 · 국내 거주자 D 승인: 기대 멈춤 / 실제 멈춤 (거주지가 KR(국내)라서 승인하지 않음 — 국내 거주자 재판매 차단)
+
+━━━━ 장면 3 · 투자 한도 (일반 연 1억 원 = 10,000개) ━━━━
+
+[KYC 승인] 투자자 B (미국, 전문)
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 투자자 B (미국, 전문) 계좌 생성 + 투자자 기록(전문) + 동결 해제
+    https://explorer.solana.com/tx/5zJB6WZeajQDRbt8gzT3LSPaJkyy3iFZstKUdy7AAUL6LcPGaF3NJtKnBRQkXQB6xS1WsCbzGqog3p1rHm3EjnTq?cluster=devnet
+
+[KYC 승인] 투자자 C (일본, 일반)
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 투자자 C (일본, 일반) 계좌 생성 + 투자자 기록(일반) + 동결 해제
+    https://explorer.solana.com/tx/4wbFRg3wqhndNLU1UhjoADWg5s9EEQn9SRrkkSwHGpCaQw7Ju4HfiiUsqmKharfN72X6EkVHmzSa3PwshwHDmzys?cluster=devnet
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  실패 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 9,501개 전송
+    https://explorer.solana.com/tx/xCDERCG9xHADitSLPshLgZa3GZYkJiYEyC8xo272Pi9JboLMsYt3U8DChaoVa28KTTXCS7yrH5K5tpR3tNRczrE?cluster=devnet
+  ✔ 기대대로 · 일반투자자 A가 한도를 넘게 매수 (누적 1억 5만 원): 기대 실패 / 실제 실패 (HOOK reject: 연간 한도 초과 유형=일반 누적=5000000 이번=95010000 한도=100000000 (원, 2026년))
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 B (미국, 전문) 9,501개 전송
+    https://explorer.solana.com/tx/22yefDtwrKNXGeuUj92DLxqmETbUNDSHisJq6cJWXHKcZnEM9usFZmroZHX33w25BKCmUyzqg8ktTc3fu1aB8fdv?cluster=devnet
+  ✔ 기대대로 · 전문투자자 B가 같은 수량 매수: 기대 성공 / 실제 성공 (HOOK pass: 유형=전문 누적=95010000 이번=95010000 한도=없음 (원, 2026년))
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 A (싱가포르, 일반) 9,500개 전송
+    https://explorer.solana.com/tx/2KmoZuBQgXxSUopufoJArEM5P926YayHpUrAtFfKhvFToTntQUaVwkr8J38oTYLYeqHizE19ZKB7dGbDLQ7JS8vR?cluster=devnet
+  ✔ 기대대로 · A가 한도까지 매수 (누적 정확히 1억 원): 기대 성공 / 실제 성공 (HOOK pass: 유형=일반 누적=100000000 이번=95000000 한도=100000000 (원, 2026년))
+  ✔ 기대대로 · A의 체인 기록 누적액: 기대 100000000 / 실제 100000000
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 C (일본, 일반) 10,000개 전송
+    https://explorer.solana.com/tx/23WWixXas5XzTpn4mMPzMuJxW8PNFVHW12FNQSgmPdZqkPbKAYhUWbUFCVbB3T5Xwge5zAQD7j5ZGq9ECVpt8r9f?cluster=devnet
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 발행 기구(역외 SPC, 가칭) → 투자자 B (미국, 전문) 65,499개 전송
+    https://explorer.solana.com/tx/33BRaEZV1kL1G1rmvzYezyj5zCNfhb5v4zPEt4L79c6yrTen9DM37FWRWKe9m5jgxoboJfVuWDGtPFZquM9qc2Fy?cluster=devnet
+  ✔ 기대대로 · 나머지 배정 (C 10,000 · B 65,499): 기대 성공 / 실제 성공
+  ✔ 기대대로 · 발행사 계좌에 남은 의무 보유분: 기대 5000 / 실제 5000
+
+━━━━ 장면 4 · 리스료 납입과 분배 ━━━━
+
+[준비] 모의 USDC (시연용) 만들기
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 모의 USDC (시연용) 생성 + 선사 지갑에 1,000,000 발행
+    https://explorer.solana.com/tx/43DTE77kh3RxL5mqVqYrDaqhs3i6VKo9sJPeqbtshnrpGLjG2k1vaNjbw8vcQY4MxL3b9i3PVrr45FaYDnVxiLWz?cluster=devnet
+
+[리스료 분배] 부산 스크러버 1호 · never-paid회차
+  분배 멈춤 · 이 회차의 리스료가 아직 들어오지 않음
+  ✔ 기대대로 · 리스료가 안 들어온 회차 분배: 기대 멈춤 / 실제 멈춤 (이 회차의 리스료가 아직 들어오지 않음)
+Server responded with 429 Too Many Requests.  Retrying after 1000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+
+[리스료 납입] 부산 스크러버 1호 · 2026-11회차
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 2000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 선사 → 운영자(발행 기구 역할) 2026-11 리스료 4,800 mUSDC
+    https://explorer.solana.com/tx/5wqVBWgFvS4jaGjZAPqRdfgEEaurGxBj7MPTvaEZyVQvXQJkajrfbfcZDnCEREU267FaApPbYPnsSL8p5BMRtSPC?cluster=devnet
+  ✔ 기대대로 · 2026-11 리스료 입금 (선사 → 운영자): 기대 성공 / 실제 성공
+
+[리스료 분배] 부산 스크러버 1호 · 2026-11회차
+Server responded with 429 Too Many Requests.  Retrying after 4000ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  들어온 리스료 4,800 mUSDC를 보유 수량 비율로 나눔 (끝수는 내림, 남은 끝수는 운영자 계좌에 남김)
+    발행 기구(역외 SPC, 가칭)        5,000개    5.00%  → 240 mUSDC
+    투자자 A (싱가포르, 일반)        10,000개   10.00%  → 480 mUSDC
+    투자자 B (미국, 전문)          75,000개   75.00%  → 3,600 mUSDC
+    투자자 C (일본, 일반)          10,000개   10.00%  → 480 mUSDC
+    합계 100,000개 100% → 4,800 mUSDC, 끝수 0
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 발행 기구(역외 SPC, 가칭)에게 240 mUSDC
+    https://explorer.solana.com/tx/3ry4seEyW1cz3pgM992yyyRm1WhvE19hGdit233B3yDaPrDtwngRXNwQhhDaQokyp9pXifLBXoXuKNwsG7R7uYha?cluster=devnet
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 투자자 A (싱가포르, 일반)에게 480 mUSDC
+    https://explorer.solana.com/tx/4JqUfB3xmPYpy9TY7J4hLChqgARsnB1qbbzjRFHVSBjdeAasdtBPUUwbgDtRuzAHxmSNLgZknnGpYDBqcHVq8H8M?cluster=devnet
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 투자자 B (미국, 전문)에게 3,600 mUSDC
+    https://explorer.solana.com/tx/3naKWtAZVj6Ai1QuFRaoeSZBLPMEFzUxLVgdQZu3pLAv9s91NBi2PeLtYmR9JQtdF3MsbvsoH3dbqjzrJZCP3xFF?cluster=devnet
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 투자자 C (일본, 일반)에게 480 mUSDC
+    https://explorer.solana.com/tx/3NE4hwZp8keNpuNA1j886zPwhdUBRgmqEr5W4zR96d3QxygJPG9NmrdAeXqCoRkkn8rG2Zs72sP4jmYjjsATcavg?cluster=devnet
+  검산: 들어온 금액 4,800 = 보낸 합계 4,800 + 남은 끝수 0 → 맞음
+  ✔ 기대대로 · 1차 분배 실행: 기대 성공 / 실제 성공 (보냄 4 · 건너뜀 0)
+  ✔ 기대대로 · A가 받은 금액 (10% × 4,800): 기대 480000000 / 실제 480000000 (mUSDC 최소 단위)
+  ✔ 기대대로 · 검산: 보낸 합계 + 끝수 = 들어온 금액: 기대 4800000000 / 실제 4800000000 (들어온 금액 4,800 = 보낸 합계 4,800 + 남은 끝수 0)
+
+[리스료 분배] 부산 스크러버 1호 · 2026-11회차
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  들어온 리스료 4,800 mUSDC를 보유 수량 비율로 나눔 (끝수는 내림, 남은 끝수는 운영자 계좌에 남김)
+    발행 기구(역외 SPC, 가칭)        5,000개    5.00%  → 240 mUSDC
+    투자자 A (싱가포르, 일반)        10,000개   10.00%  → 480 mUSDC
+    투자자 B (미국, 전문)          75,000개   75.00%  → 3,600 mUSDC
+    투자자 C (일본, 일반)          10,000개   10.00%  → 480 mUSDC
+    합계 100,000개 100% → 4,800 mUSDC, 끝수 0
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  건너뜀 · 발행 기구(역외 SPC, 가칭) (이미 받음)
+    https://explorer.solana.com/tx/3ry4seEyW1cz3pgM992yyyRm1WhvE19hGdit233B3yDaPrDtwngRXNwQhhDaQokyp9pXifLBXoXuKNwsG7R7uYha?cluster=devnet
+  건너뜀 · 투자자 A (싱가포르, 일반) (이미 받음)
+    https://explorer.solana.com/tx/4JqUfB3xmPYpy9TY7J4hLChqgARsnB1qbbzjRFHVSBjdeAasdtBPUUwbgDtRuzAHxmSNLgZknnGpYDBqcHVq8H8M?cluster=devnet
+  건너뜀 · 투자자 B (미국, 전문) (이미 받음)
+    https://explorer.solana.com/tx/3naKWtAZVj6Ai1QuFRaoeSZBLPMEFzUxLVgdQZu3pLAv9s91NBi2PeLtYmR9JQtdF3MsbvsoH3dbqjzrJZCP3xFF?cluster=devnet
+  건너뜀 · 투자자 C (일본, 일반) (이미 받음)
+    https://explorer.solana.com/tx/3NE4hwZp8keNpuNA1j886zPwhdUBRgmqEr5W4zR96d3QxygJPG9NmrdAeXqCoRkkn8rG2Zs72sP4jmYjjsATcavg?cluster=devnet
+  검산: 들어온 금액 4,800 = 보낸 합계 4,800 + 남은 끝수 0 → 맞음
+  ✔ 기대대로 · 같은 회차를 다시 돌림 (두 번 지급 방지): 기대 보냄 0 / 실제 보냄 0 (건너뜀 4)
+
+━━━━ 장면 4-1 · 운항·배출 데이터 기록 ━━━━
+
+[운항·배출 데이터 기록] 2026-11 · 보고서 지문 ddf99ed00344eab7…
+    data_month = 2026-11
+    sox_reduction = 18.4 t (황산화물 저감량)
+    fuel_consumption = 1240 t (연료 소모량)
+    co2_emission = 3861.4 t (CO2 배출량)
+    scrubber_hours = 652 h (스크러버 가동 시간)
+    data_status = 미검증 잠정치
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 2026-11 보고서 지문 메모(데이터 제공자 서명) + 기준 월
+    https://explorer.solana.com/tx/4jpmbNiPbpHhnNcYD4KkbEFYAwMT2Gq3AUeDEqNXbabHb21vnXQrhQQSZDzpDb6C7jA6W6XsiUqquM1kSe7TjX1a?cluster=devnet
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 2026-11 월간 값 기록 (1)
+    https://explorer.solana.com/tx/27sEo432nHkMw8ZZ7iBs9LSiwMSXxdgHm7NHZeX6VHnTBVa25j6vtC1mVgiTJuCH459W88Dju5Jka4oDMZMe5AUx?cluster=devnet
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 2026-11 월간 값 기록 (2)
+    https://explorer.solana.com/tx/2Bnw9j5rfKcwuFSbpazc7Yqh1fznwbN4jYDMdUzzQwJDwvNCSs5EXBnGajtR29jjZRYq6KbdoVFZpJBZ22tcV7Xn?cluster=devnet
+  토큰 정보: https://explorer.solana.com/address/77xEQtE83S4jJvGwGH72GgHjLDKBJYqhaJpWqSHwG3mk?cluster=devnet
+  ✔ 기대대로 · 월간 값과 보고서 지문 기록: 기대 성공 / 실제 성공
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  ✔ 기대대로 · 체인 메모의 지문 = 저장소 보고서의 sha256: 기대 같음 / 실제 같음 (ddf99ed00344eab7…)
+  ✔ 기대대로 · 데이터 제공자 지갑이 함께 서명: 기대 예 / 실제 예
+
+━━━━ 장면 5 · 설정 파일만 바꿔 2호 발행 ━━━━
+
+[발행 전 적격성 점검] 부산 에너지절감 2호 · 자산보유자: 가칭 해양설비리스(주) (요건을 갖춘 제3자)
+  통과 │ 외부감사 대상  │ 기준 예 │ 입력값 예
+  통과 │ 자산 총액    │ 기준 500억 원 이상 │ 입력값 1,200억 원
+  통과 │ 자본잠식률    │ 기준 50% 미만 │ 입력값 0%
+  통과 │ 감사의견     │ 기준 적정 │ 입력값 적정
+  통과 │ 의무 보유 계획 │ 기준 발행잔액의 5% 이상 │ 입력값 5%
+  (입력값은 모의 데이터. 실제 재무 확인이나 법률 검토를 대신하지 않음)
+
+[발행] 부산 에너지절감 2호 (BSE2) · 총 30,000개 · 개당 10,000원
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 토큰 생성 (기본 동결 · 전송 규칙 훅 · 회수 권한 · 메타데이터)
+    https://explorer.solana.com/tx/4UeqmRPKfdz3Pavri18pV1wN1DjBoscL7Et6kLDUfTPqvPMAowGAxwcSUWHt1yTs2fjys9iJvTwBSWKqW6NFUMvy?cluster=devnet
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 공시 정보 기록
+    https://explorer.solana.com/tx/58CtGJ9EKZEb8Nf4E6WcJgD8gP564H4ELkJ7B5Brvqr1zizTxbcvqib65rSJFHwLn6ADZAoNuaGYKYDqqvt1Js6L?cluster=devnet
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 투자 규칙 설정 (개당 10,000원, 연간 한도: 발행사 없음, 일반 1억 원, 적격 1억 원, 전문 없음)
+    https://explorer.solana.com/tx/3gBMU4ru4mpQekfajrspRZ7fdZnLjLQwNvzkrjTetKZU1cbvCGGc6aFwKVngUzLoXYGxXoRKq9wDJmRSBcTsSiAj?cluster=devnet
+
+[KYC 승인] 발행 기구(역외 SPC, 가칭)
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  성공 · 발행 기구(역외 SPC, 가칭) 계좌 생성 + 투자자 기록(발행사) + 동결 해제
+    https://explorer.solana.com/tx/3GLAhSHBafcigVLQkgUZ4KZkndCLiyAk2HESpreYNU5uSMQuu5g99i8w9xMJCmw27oYyn5TPNKU1DqHN1rtPc6sB?cluster=devnet
+  성공 · 발행사 계좌로 30,000개 발행
+    https://explorer.solana.com/tx/5EAeHPEvQNcJs5x81eJiZqviyacVQdoWdPqit4uvi21aHkkwhKcBbbZq2XiJn3Ufe4oUTaL7ZShEuGqPcrhKVyqA?cluster=devnet
+  토큰 주소: 68gsrZJmcjBCWxTvXkHr3d6HRiAth11niW2qgKeJ6WX6
+    https://explorer.solana.com/address/68gsrZJmcjBCWxTvXkHr3d6HRiAth11niW2qgKeJ6WX6?cluster=devnet
+
+[켜진 규제 기능]
+  [v] KYC 통과자만 보유    ← 새 계좌는 동결 상태로 생성 (Default Account State)
+  [v] 투자 한도·미등록 차단   ← 전송마다 규칙 프로그램 호출 (Transfer Hook 4bjk…)
+  [v] 명령에 따른 회수      ← 지정 권한자가 회수 가능 (Permanent Delegate, 데모에서는 쓰지 않음)
+  [v] 발행 정보 공시       ← 기초자산·리스 조건·투자설명서 지문 (Metadata)
+Server responded with 429 Too Many Requests.  Retrying after 500ms delay...
+  ✔ 기대대로 · 2호 발행: 기대 30000 / 실제 30000
+
+결과: 24/24 기대대로 · 68초
