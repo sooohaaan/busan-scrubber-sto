@@ -68,6 +68,7 @@
 cd sto && npm install
 npm run demo                 # 데모 6장면 전체 (빈 상태에서 시작, 결과는 state/demo-result.json)
 npm run demo -- --pause      # 녹화용: 장면마다 Enter를 눌러야 넘어감
+npm run demo -- --verbose    # 공개 RPC의 429 재시도 안내 줄도 보기 (기본은 숨김)
 npm run demo -- limit        # 장면 하나만: issue · kyc · limit · lease · data · issue2
 npm run scenario:a           # 발행 · KYC 시험 (11개)
 npm run scenario:b           # 투자 규칙 훅 시험 (11개, 반드시 실패해야 하는 시험 포함)

@@ -2,6 +2,7 @@
 //   npm run demo                → 전체 (빈 상태에서 시작, 기대와 실제 표 출력, 결과는 state/demo-result.json)
 //   npm run demo -- <장면>      → 장면 하나만 (앞 장면의 결과는 state/ 파일에서 읽음)
 //   npm run demo -- --pause     → 녹화용. 장면마다 Enter를 눌러야 다음 장면으로 넘어감 (장면 이름과 함께 써도 됨)
+//   npm run demo -- --verbose   → 공개 RPC의 429 재시도 안내 줄도 보여 줌 (기본은 숨김)
 // 장면: issue · kyc · limit · lease · data · issue2
 import fs from "fs"; import path from "path";
 import { PublicKey } from "@solana/web3.js";
@@ -10,6 +11,16 @@ import { loadIssue, loadState } from "../lib/config.js";
 import { eligibility, printEligibility, issue, approve, openFrozenAccount, transfer, balance } from "../lib/token.js";
 import { readRecord } from "../lib/hook.js";
 import { payLease, distribute, recordData, verifyReportHash, usdcBalance, ensureUsdc } from "../lib/ops.js";
+
+// 공개 devnet RPC가 요청을 잠깐 막을 때(429) web3.js가 자동으로 다시 시도하며 찍는 안내 줄을 화면에서 숨긴다.
+// 재시도 자체와 결과 판정은 그대로다. --verbose를 주면 다시 보인다.
+if (!process.argv.includes("--verbose")) {
+  const origError = console.error;
+  console.error = (...a: unknown[]) => {
+    if (typeof a[0] === "string" && a[0].startsWith("Server responded with 429")) return;
+    origError(...a);
+  };
+}
 
 type Row = { scene: string; check: string; expect: string; actual: string; match: boolean; detail?: string; link?: string };
 const rows: Row[] = [];
