@@ -238,8 +238,55 @@ function reveal() {
   targets.forEach((el) => io.observe(el));
 }
 
+/* 페이지 안 보기 창. 훅 프로그램은 Explorer를 iframe으로(누를 때만 불러옴),
+ * 코드는 GitHub 원본 파일을 읽어 와 그림(GitHub 페이지는 iframe을 막음). */
+const SRC_PATH = "sto/program/src/lib.rs";
+const RAW = `https://raw.githubusercontent.com/sooohaaan/busan-scrubber-sto/main/${SRC_PATH}`;
+const BLOB = `https://github.com/sooohaaan/busan-scrubber-sto/blob/main/${SRC_PATH}`;
+let codeCache = null;
+async function openViewer(kind) {
+  const dlg = $("viewer"), body = $("viewerBody");
+  dlg.className = `viewer is-${kind}`;
+  if (kind === "hook") {
+    const url = ex("address", HOOK);
+    $("viewerTitle").textContent = `훅 프로그램 ${short(HOOK)} · Solana Explorer`;
+    $("viewerOpen").href = url;
+    body.innerHTML = `<iframe src="${url}" title="Solana Explorer의 훅 프로그램 화면" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      <p class="vnote">화면이 비어 있으면 Explorer가 페이지 안 표시를 막은 것입니다. 오른쪽 위 "새 탭에서 열기"를 눌러 주세요.</p>`;
+  } else {
+    $("viewerTitle").textContent = "훅 코드 · lib.rs (Rust)";
+    $("viewerOpen").href = BLOB;
+    body.innerHTML = `<p class="vnote">불러오는 중…</p>`;
+    dlg.showModal();
+    try {
+      codeCache ??= await fetch(RAW).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+      const lines = codeCache.replace(/\n$/, "").split("\n");
+      const start = lines.findIndex((l) => l.includes("// 4) 한도 검사"));
+      const end = start >= 0 ? lines.findIndex((l, i) => i > start && l.trim() === "}") : -1;
+      body.innerHTML = `<p class="vnote">${start >= 0 ? `색칠한 ${start + 1}–${end + 1}줄이 연간 한도 검사입니다. 누적액이 한도를 넘으면 전송을 거절하고, 같으면 통과시킵니다.` : ""}</p>
+        <pre class="code"><code>${lines.map((l, i) => `<span class="ln${i >= start && i <= end ? " hl" : ""}" data-n="${i + 1}">${esc(l) || " "}</span>`).join("")}</code></pre>`;
+      body.querySelector(".hl")?.scrollIntoView({ block: "center" });
+    } catch {
+      body.innerHTML = `<p class="vnote">코드를 불러오지 못했습니다. 오른쪽 위 "새 탭에서 열기"로 GitHub에서 보세요.</p>`;
+    }
+    return;
+  }
+  dlg.showModal();
+}
+function setupViewer() {
+  const dlg = $("viewer");
+  document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // 새 탭 열기는 그대로 둠
+    e.preventDefault(); openViewer(b.dataset.view);
+  }));
+  $("viewerClose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // 바깥(배경) 누르면 닫힘
+  dlg.addEventListener("close", () => { if (!dlg.open) $("viewerBody").innerHTML = ""; }); // iframe 내려 둠
+}
+
 (async () => {
   fillIcons();
+  setupViewer();
   reveal();
   labels = await fetch("data/labels.json").then((r) => r.json()).catch(() => ({}));
   snap = await fetch("data/snapshot.json").then((r) => r.json()).catch(() => null);

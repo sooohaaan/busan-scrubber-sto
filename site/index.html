@@ -153,11 +153,20 @@
     <nav class="footlinks" aria-label="더 보기">
       <a href="https://github.com/sooohaaan/busan-scrubber-sto#readme" target="_blank" rel="noopener">프로젝트 설명 (README) ↗</a>
       <a href="https://github.com/sooohaaan/busan-scrubber-sto" target="_blank" rel="noopener">코드 저장소 ↗</a>
-      <a href="#" id="hookLink" target="_blank" rel="noopener">훅 프로그램 (Explorer) ↗</a>
+      <button type="button" class="linkbtn" data-view="code">훅 코드 보기 (lib.rs)</button>
+      <a href="#" id="hookLink" class="linkbtn" data-view="hook" target="_blank" rel="noopener">훅 프로그램 보기 (Explorer)</a>
     </nav>
     <p>devnet 시연입니다. 공개 RPC가 요청을 제한하면 마지막으로 저장한 현황을 보여 주고, 그 시각을 위에 표시합니다.</p>
   </div>
 </footer>
+<dialog id="viewer" class="viewer" aria-labelledby="viewerTitle">
+  <div class="vhead">
+    <p id="viewerTitle" class="vtitle"></p>
+    <a id="viewerOpen" class="vopen" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>
+    <button type="button" class="vclose" id="viewerClose" aria-label="닫기"><span data-icon="x"></span></button>
+  </div>
+  <div id="viewerBody" class="vbody"></div>
+</dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>
