@@ -254,3 +254,40 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; }
   html.reveal-ready .reveal-children > *, html.reveal-ready .reveal-words .word { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
 .act.ng .tag.r { background: var(--surface); }
+
+/* ── 아이콘 (icons.js) ── */
+.i { width: 24px; height: 24px; flex: none; display: block; }
+.itile { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 48px; height: 48px; border-radius: 16px; background: var(--brand-50); color: var(--brand-600); }
+.itile.sm { width: 40px; height: 40px; border-radius: 14px; }
+.itile.sm .i { width: 22px; height: 22px; }
+.itile.r { background: var(--ng-50); color: var(--ng-700); }
+.itile.g { background: var(--ok-50); color: var(--ok-700); }
+.stat .itile { margin-bottom: 10px; }
+.stepcard .itile { margin-bottom: 4px; }
+.ht { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn .ic { display: inline-flex; }
+.btn .ic .i { width: 18px; height: 18px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn.busy .ic .i { animation: spin 1s linear infinite; }
+.tag .i { width: 14px; height: 14px; margin: 0 4px 0 -2px; stroke-width: 2.5; }
+.checks li.feat { grid-template-columns: 40px 1fr auto; gap: 14px; align-items: center; }
+.checks li.feat .tag { align-self: start; margin-top: 8px; }
+.acts-head { display: flex; align-items: center; gap: 8px; }
+.acts-head .i { width: 18px; height: 18px; }
+.act { grid-template-columns: 40px 1fr auto; }
+.act.ng .itile.r { background: var(--surface); }
+.act .what .tag { vertical-align: 2px; margin-right: 2px; }
+.lbl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lbl .i { width: 16px; height: 16px; color: var(--ink-3); }
+.eq { display: flex; align-items: center; gap: 8px; margin: -6px 0 10px; font-size: 13px; font-weight: 700; }
+.eq span { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; }
+.eq .i { width: 16px; height: 16px; stroke-width: 2.5; }
+.eq.g { color: var(--ok-700); } .eq.g span { background: var(--ok-50); }
+.eq.r { color: var(--ng-700); } .eq.r span { background: var(--ng-50); }
+.verdict .i { width: 22px; height: 22px; }
+@media (max-width: 40rem) {
+  .act { grid-template-columns: 40px 1fr; column-gap: 12px; }
+  .act .when { grid-column: 2; }
+  .checks li.feat { grid-template-columns: 40px 1fr; }
+  .checks li.feat .tag { grid-column: 2; margin-top: 0; justify-self: start; }
+}

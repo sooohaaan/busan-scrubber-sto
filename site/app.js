@@ -1,5 +1,6 @@
 // 현황 페이지: 스냅샷을 먼저 그리고, 이어서 devnet에서 다시 읽어 바꿔 그림. 읽기만 함.
 import { readAll, rpc, HOOK } from "./chain.js";
+import { icon, fillIcons } from "./icons.js";
 
 const params = new URLSearchParams(location.search);
 const MINT = params.get("mint") ?? "H8kNf9g9GuVg54zzZ62ujQnATy6PpfDRYgnNKhiZZJHb";
@@ -56,9 +57,6 @@ const KIND_NOTE = {
   "KYC 승인": "투자자 기록을 만들고 계좌 동결을 풂",
 };
 
-// brothermaze-web의 Check 아이콘 (옅은 원 + 체크)
-const CHECK = `<svg class="ok" viewBox="0 0 20 20" fill="none" aria-label="켜짐"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".12"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const CROSS = `<svg class="no" viewBox="0 0 20 20" fill="none" aria-label="꺼짐"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".12"/><path d="M7 7l6 6M13 7l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
 function render(d) {
   const t = d.token;
@@ -66,14 +64,14 @@ function render(d) {
   $("hookLink").textContent = short(HOOK); $("hookLink").href = ex("address", HOOK);
 
   const feats = [
-    [t.defaultFrozen, "KYC 통과자만 보유", "새 계좌는 동결 상태로 생기고, KYC 승인 때 동결을 풂 (Default Account State)"],
-    [t.hookProgram === HOOK, "투자 한도·미등록 수신자 차단", `전송마다 규칙 프로그램이 검사 (Transfer Hook ${short(t.hookProgram)})`],
-    [!!t.permanentDelegate, "당국·법원 명령에 따른 회수", "지정 권한자가 회수 가능 (Permanent Delegate, 시연에서는 쓰지 않음)"],
-    [t.mintAuthority === null, "추가 발행 막힘", "전량 발행 뒤 발행 권한을 없앰. 한도 검사를 건너뛴 발행 불가"],
-    [t.metadata.some(([k]) => k === "prospectus_sha256"), "발행 정보 공시", "기초자산·리스 조건·투자설명서 지문 (Metadata)"],
+    [t.defaultFrozen, "lock", "KYC 통과자만 보유", "새 계좌는 동결 상태로 생기고, KYC 승인 때 동결을 풂 (Default Account State)"],
+    [t.hookProgram === HOOK, "shield", "투자 한도·미등록 수신자 차단", `전송마다 규칙 프로그램이 검사 (Transfer Hook ${short(t.hookProgram)})`],
+    [!!t.permanentDelegate, "recall", "당국·법원 명령에 따른 회수", "지정 권한자가 회수 가능 (Permanent Delegate, 시연에서는 쓰지 않음)"],
+    [t.mintAuthority === null, "ban", "추가 발행 막힘", "전량 발행 뒤 발행 권한을 없앰. 한도 검사를 건너뛴 발행 불가"],
+    [t.metadata.some(([k]) => k === "prospectus_sha256"), "doc", "발행 정보 공시", "기초자산·리스 조건·투자설명서 지문 (Metadata)"],
   ];
-  $("features").innerHTML = feats.map(([on, name, d2]) => `<li>${on ? CHECK : CROSS}<div><b>${esc(name)}</b><span class="d">${esc(d2)}</span></div></li>`).join("")
-    + `<li><span></span><div><a href="${ex("address", d.mint)}" target="_blank" rel="noopener">Explorer에서 토큰 보기 ↗</a></div></li>`;
+  $("features").innerHTML = feats.map(([on, ic, name, d2]) => `<li class="feat"><span class="itile sm ${on ? "" : "r"}">${icon(ic)}</span><div><b>${esc(name)}</b><span class="d">${esc(d2)}</span></div>${on ? `<span class="tag g">${icon("check")}켜짐</span>` : `<span class="tag r">${icon("x")}꺼짐</span>`}</li>`).join("")
+    + `<li class="feat"><span></span><div><a href="${ex("address", d.mint)}" target="_blank" rel="noopener">Explorer에서 토큰 보기 ↗</a></div></li>`;
 
   $("meta").innerHTML = t.metadata.filter(([k]) => !OPS.includes(k)).map(([k, v]) => `<tr><td>${esc(NAMES[k] ?? k)}</td><td>${esc(fmtVal(k, v))}</td></tr>`).join("");
 
@@ -87,7 +85,7 @@ function render(d) {
     const pct = l ? Math.min(100, (r.cumulative / l) * 100) : 0;
     const bar = l ? `<div class="bar"><i class="${pct >= 100 ? "full" : ""}" style="width:${pct}%"></i></div><div class="lim">${won(r.cumulative)} / ${won(l)}${pct >= 100 ? " · 꽉 참" : ""}</div>`
       : `<div class="lim">${r.typeCode === 0 ? "발행 기구 (한도 없음)" : `${won(r.cumulative)} · 한도 없음`}</div>`;
-    const state = !h ? `<span class="tag">계좌 없음</span>` : h.frozen ? `<span class="tag a">동결</span>` : `<span class="tag g">승인됨</span>`;
+    const state = !h ? `<span class="tag">계좌 없음</span>` : h.frozen ? `<span class="tag a">${icon("lock")}동결</span>` : `<span class="tag g">${icon("check")}승인됨</span>`;
     return `<tr><td class="who">${whoLink(r.wallet)}</td><td><span class="tag p">${esc(r.type)}</span></td><td>${state}</td><td class="r">${h ? `${n(h.amount)}개${price ? `<span class="sub">${won(h.amount * price)}</span>` : ""}` : "—"}</td><td>${bar}</td><td><a href="${ex("address", r.address)}" target="_blank" rel="noopener" title="투자자 기록 계정">기록 ↗</a></td></tr>`;
   };
   const sorted = [...d.records].sort((a, b) => order(a.typeCode) - order(b.typeCode));
@@ -95,7 +93,7 @@ function render(d) {
   const recorded = new Set(d.records.map((r) => r.wallet));
   let blocked = 0;
   for (const [addr, name] of Object.entries(labels)) {
-    if (name.includes("한국 거주") && !recorded.has(addr) && !holding[addr]) blocked++, rows.push(`<tr><td class="who">${esc(name)}</td><td><span class="tag p">일반</span></td><td><span class="tag r">승인 안 함</span></td><td class="r">—</td><td><div class="lim">국내 거주자라 KYC 승인을 하지 않음 → 체인에 기록도 계좌도 없음</div></td><td></td></tr>`);
+    if (name.includes("한국 거주") && !recorded.has(addr) && !holding[addr]) blocked++, rows.push(`<tr><td class="who">${esc(name)}</td><td><span class="tag p">일반</span></td><td><span class="tag r">${icon("x")}승인 안 함</span></td><td class="r">—</td><td><div class="lim">국내 거주자라 KYC 승인을 하지 않음 → 체인에 기록도 계좌도 없음</div></td><td></td></tr>`);
   }
   rows.push(...sorted.filter((r) => r.typeCode === 0).map(row));
   const approved = d.records.filter((r) => r.typeCode !== 0).length;
@@ -104,17 +102,18 @@ function render(d) {
   $("investors").innerHTML = `<tr><th>투자자</th><th>유형</th><th>계좌</th><th class="r">보유</th><th>올해 누적 매수액 / 연간 한도</th><th></th></tr>` + rows.join("");
   $("limitNote").textContent = d.config ? `한도는 체인의 설정 계정에서 읽음: 개당 ${d.config.price.toLocaleString("ko-KR")}원, 일반 ${won(lim[1])}, 적격 ${won(lim[2])}, 전문 ${won(lim[3])}. 1억 원은 국내 입법예고안을 옮긴 시연값입니다.` : "";
 
+  const KIND_ICON = { "전송": "transfer", "KYC 승인": "kyc", "계좌 생성 (동결 상태)": "lock", "발행": "mint", "공시 기록": "doc", "데이터 기록": "finger", "투자 규칙 설정": "sliders", "토큰 생성": "spark" };
   const act = (a) => {
     const flow = a.kind === "전송" ? `${whoLink(a.from)} → ${whoLink(a.to)} · ${Number(a.amount).toLocaleString("ko-KR")}개` : a.to ? `${whoLink(a.to)}${a.amount ? ` · ${Number(a.amount).toLocaleString("ko-KR")}개` : ""}` : "";
     const p = plain(a.reason) || KIND_NOTE[a.kind] || "";
-    return `<div class="act ${a.ok ? "" : "ng"}"><div><span class="tag ${a.ok ? "g" : "r"}">${a.ok ? "성공" : "거절"}</span></div>
-      <div><div class="what"><b>${esc(a.kind)}</b> ${flow}</div>${p ? `<div class="plain">${esc(p)}</div>` : ""}${a.reason ? `<div class="why">${esc(a.reason)}</div>` : ""}</div>
+    return `<div class="act ${a.ok ? "" : "ng"}"><span class="itile sm ${a.ok ? "" : "r"}">${icon(KIND_ICON[a.kind] ?? "doc")}</span>
+      <div><div class="what">${a.ok ? "" : `<span class="tag r">${icon("x")}거절</span> `}<b>${esc(a.kind)}</b> ${flow}</div>${p ? `<div class="plain">${esc(p)}</div>` : ""}${a.reason ? `<div class="why">${esc(a.reason)}</div>` : ""}</div>
       <div class="when">${when(a.time)}<br><a href="${ex("tx", a.sig)}" target="_blank" rel="noopener">거래 ↗</a></div></div>`;
   };
   const ng = d.activity.filter((a) => !a.ok), ok = d.activity.filter((a) => a.ok);
   $("sReject").textContent = `${ng.length}건`;
-  $("rejected").innerHTML = ng.length ? `<p class="acts-head r">규칙이 거절한 전송 ${ng.length}건 · 토큰이 옮겨지지 않았고 이유가 체인 로그에 남음</p>` + ng.map(act).join("") : "";
-  $("activity").innerHTML = `<p class="acts-head">통과한 거래 ${ok.length}건 · 최신순</p>` + ok.map(act).join("");
+  $("rejected").innerHTML = ng.length ? `<p class="acts-head r">${icon("reject")}규칙이 거절한 전송 ${ng.length}건 · 토큰이 옮겨지지 않았고 이유가 체인 로그에 남음</p>` + ng.map(act).join("") : "";
+  $("activity").innerHTML = `<p class="acts-head">${icon("check")}통과한 거래 ${ok.length}건 · 최신순</p>` + ok.map(act).join("");
 }
 
 async function renderDistribution() {
@@ -127,7 +126,7 @@ async function renderDistribution() {
   } catch { status = null; }
   $("dist").innerHTML = `<tr><th>받는 사람</th><th class="r">보유</th><th class="r">받은 금액 (mUSDC)</th><th>체인 확인</th></tr>` + dist.payouts.map((p) => {
     const s = status?.[p.sig];
-    const chk = status === null ? `<span class="tag">확인 못 함</span>` : s && !s.err ? `<span class="tag g">확정</span>` : `<span class="tag r">없음</span>`;
+    const chk = status === null ? `<span class="tag">확인 못 함</span>` : s && !s.err ? `<span class="tag g">${icon("check")}확정</span>` : `<span class="tag r">없음</span>`;
     return `<tr><td class="who">${esc(p.label)}</td><td class="r">${p.qty.toLocaleString("ko-KR")}개</td><td class="r amt">${(Number(p.amountMicro) / 1e6).toLocaleString("ko-KR")}</td><td>${chk} <a href="${p.link}" target="_blank" rel="noopener">↗</a></td></tr>`;
   }).join("");
   const confirmed = status ? dist.payouts.filter((p) => status[p.sig] && !status[p.sig].err).length : null;
@@ -154,11 +153,12 @@ async function renderReport(d) {
     }).join("");
   $("sHash").textContent = same ? "일치" : "불일치";
   $("sHash").parentElement.className = `stat ${same ? "g" : "r"}`;
-  $("report").innerHTML = `<p class="lbl">체인 메모 · 데이터 제공자가 함께 서명 ${memo ? `<a href="${ex("tx", memo.sig)}" target="_blank" rel="noopener">거래 ↗</a>` : ""}</p>
+  $("report").innerHTML = `<p class="lbl">${icon("link")}체인 메모 · 데이터 제공자가 함께 서명 ${memo ? `<a href="${ex("tx", memo.sig)}" target="_blank" rel="noopener">거래 ↗</a>` : ""}</p>
     <p class="hash">${esc(onchain ?? "메모를 찾지 못함")}</p>
-    <p class="lbl">저장소 보고서 파일을 이 브라우저에서 sha256 계산 · <a href="https://github.com/sooohaaan/busan-scrubber-sto/blob/main/sto/data/reports/issue-1-2026-11.json" target="_blank" rel="noopener">원본</a></p>
+    <div class="eq ${same ? "g" : "r"}"><span>${icon(same ? "equals" : "x")}</span>${same ? "두 지문이 같음" : "두 지문이 다름"}</div>
+    <p class="lbl">${icon("file")}저장소 보고서 파일을 이 브라우저에서 sha256 계산 · <a href="https://github.com/sooohaaan/busan-scrubber-sto/blob/main/sto/data/reports/issue-1-2026-11.json" target="_blank" rel="noopener">원본</a></p>
     <p class="hash">${local}</p>
-    <div class="verdict ${same ? "g" : "r"}">${same ? CHECK.replace('class="ok"', 'width="22" height="22"') + "일치 · 보고서가 기록 뒤에 바뀌지 않았습니다" : "불일치 또는 확인 못 함"}</div>
+    <div class="verdict ${same ? "g" : "r"}">${same ? icon("check") + "일치 · 보고서가 기록 뒤에 바뀌지 않았습니다" : "불일치 또는 확인 못 함"}</div>
     <p class="note">미검증 잠정치입니다. 지문은 나중의 변조를 막을 뿐, 처음 값이 맞는지는 검증기관의 몫입니다.</p>`;
 }
 
@@ -175,7 +175,7 @@ function setBadge(kind, at) {
 
 let snap = null;
 async function live() {
-  const btn = $("refresh"); btn.disabled = true; btn.textContent = "읽는 중…";
+  const btn = $("refresh"); btn.disabled = true; btn.classList.add("busy"); $("refreshText").textContent = "읽는 중…";
   if (!$("badge").classList.contains("live")) setBadge("wait");
   try {
     const known = Object.fromEntries((snap?.activity ?? []).map((a) => [a.sig, a]));
@@ -184,7 +184,7 @@ async function live() {
   } catch (e) {
     console.warn("실시간 읽기 실패, 스냅샷 유지:", e);
     if (snap) setBadge("snap", snap.readAt);
-  } finally { btn.disabled = false; btn.textContent = "체인에서 다시 읽기"; }
+  } finally { btn.disabled = false; btn.classList.remove("busy"); $("refreshText").textContent = "체인에서 다시 읽기"; }
 }
 
 /* 스크롤 등장 — brothermaze-web App.tsx의 useReveal과 같은 방식.
@@ -225,6 +225,7 @@ function reveal() {
 }
 
 (async () => {
+  fillIcons();
   reveal();
   labels = await fetch("data/labels.json").then((r) => r.json()).catch(() => ({}));
   snap = await fetch("data/snapshot.json").then((r) => r.json()).catch(() => null);

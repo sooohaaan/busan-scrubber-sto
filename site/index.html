@@ -29,7 +29,7 @@
       <a href="#sec-activity">거래</a>
       <a href="#sec-data">분배·데이터</a>
     </nav>
-    <button id="refresh" class="btn primary sm" type="button">체인에서 다시 읽기</button>
+    <button id="refresh" class="btn primary sm" type="button"><span class="ic" data-icon="refresh"></span><span id="refreshText">체인에서 다시 읽기</span></button>
   </div>
 </header>
 
@@ -44,10 +44,10 @@
         <span id="readAt" class="readat"></span>
       </div>
       <nav class="stats reveal-children" aria-label="요약">
-        <a class="stat r" href="#sec-activity"><b id="sReject">–</b><span>규칙이 거절한 전송</span></a>
-        <a class="stat b" href="#sec-investors"><b id="sInv">–</b><span id="sInvSub">KYC 승인 투자자</span></a>
-        <a class="stat" href="#sec-data"><b id="sDist">–</b><span id="sDistSub">mUSDC 리스료 분배</span></a>
-        <a class="stat g" href="#sec-data"><b id="sHash">–</b><span>운항·배출 보고서 지문</span></a>
+        <a class="stat r" href="#sec-activity"><span class="itile r" data-icon="reject"></span><b id="sReject">–</b><span>규칙이 거절한 전송</span></a>
+        <a class="stat b" href="#sec-investors"><span class="itile" data-icon="kyc"></span><b id="sInv">–</b><span id="sInvSub">KYC 승인 투자자</span></a>
+        <a class="stat" href="#sec-data"><span class="itile" data-icon="coins"></span><b id="sDist">–</b><span id="sDistSub">mUSDC 리스료 분배</span></a>
+        <a class="stat g" href="#sec-data"><span class="itile g" data-icon="finger"></span><b id="sHash">–</b><span>운항·배출 보고서 지문</span></a>
       </nav>
     </div>
   </section>
@@ -59,9 +59,9 @@
         <h2>30초 안에 볼 것</h2>
       </header>
       <div class="steps reveal-children">
-        <a class="stepcard" href="#sec-activity"><span class="k">STEP 1</span><b>거절된 전송</b><span>일반투자자가 연간 한도(1억 원)를 넘게 사려 하자 훅이 거절했고, 이유가 체인 로그에 남았습니다.</span><span class="go">최근 거래 보기 →</span></a>
-        <a class="stepcard" href="#sec-investors"><span class="k">STEP 2</span><b>투자자 한도 막대</b><span>투자자마다 올해 누적 매수액이 체인의 투자자 기록에 저장되고, 한도에 닿으면 더 살 수 없습니다.</span><span class="go">투자자 보기 →</span></a>
-        <a class="stepcard" href="#sec-data"><span class="k">STEP 3</span><b>보고서 지문</b><span>체인 메모의 sha256과 저장소 보고서 파일의 sha256을 이 브라우저에서 직접 계산해 비교합니다.</span><span class="go">지문 보기 →</span></a>
+        <a class="stepcard" href="#sec-activity"><span class="itile r" data-icon="reject"></span><span class="k">STEP 1</span><b>거절된 전송</b><span>일반투자자가 연간 한도(1억 원)를 넘게 사려 하자 훅이 거절했고, 이유가 체인 로그에 남았습니다.</span><span class="go">최근 거래 보기 →</span></a>
+        <a class="stepcard" href="#sec-investors"><span class="itile" data-icon="kyc"></span><span class="k">STEP 2</span><b>투자자 한도 막대</b><span>투자자마다 올해 누적 매수액이 체인의 투자자 기록에 저장되고, 한도에 닿으면 더 살 수 없습니다.</span><span class="go">투자자 보기 →</span></a>
+        <a class="stepcard" href="#sec-data"><span class="itile g" data-icon="finger"></span><span class="k">STEP 3</span><b>보고서 지문</b><span>체인 메모의 sha256과 저장소 보고서 파일의 sha256을 이 브라우저에서 직접 계산해 비교합니다.</span><span class="go">지문 보기 →</span></a>
       </div>
       <p class="disclaim">모든 줄의 링크는 Solana Explorer로 이어집니다. 시연 데이터이며 실제 상품·인물·회사가 아닙니다.</p>
     </div>
@@ -76,11 +76,11 @@
       </header>
       <div class="grid2 reveal-children">
         <div class="card">
-          <h3>켜진 규제 기능</h3>
+          <h3 class="ht"><span class="itile sm" data-icon="shield"></span>켜진 규제 기능</h3>
           <ul id="features" class="checks"></ul>
         </div>
         <div class="card">
-          <h3>공시 정보 <span class="muted">토큰 메타데이터</span></h3>
+          <h3 class="ht"><span class="itile sm" data-icon="doc"></span>공시 정보 <span class="muted">토큰 메타데이터</span></h3>
           <table id="meta" class="kv"></table>
         </div>
       </div>
@@ -128,12 +128,12 @@
       </header>
       <div class="grid2 reveal-children">
         <div class="card">
-          <h3>리스료 분배 <span class="muted">모의 USDC</span></h3>
+          <h3 class="ht"><span class="itile sm" data-icon="coins"></span>리스료 분배 <span class="muted">모의 USDC</span></h3>
           <div class="scrollx"><table id="dist" class="tbl"></table></div>
           <p class="note" id="distNote"></p>
         </div>
         <div class="card">
-          <h3>운항·배출 보고서와 지문</h3>
+          <h3 class="ht"><span class="itile sm g" data-icon="finger"></span>운항·배출 보고서와 지문</h3>
           <table id="ops" class="kv"></table>
           <div id="report"></div>
         </div>
