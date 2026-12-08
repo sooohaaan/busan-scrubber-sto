@@ -56,6 +56,10 @@ const KIND_NOTE = {
   "KYC 승인": "투자자 기록을 만들고 계좌 동결을 풂",
 };
 
+// brothermaze-web의 Check 아이콘 (옅은 원 + 체크)
+const CHECK = `<svg class="ok" viewBox="0 0 20 20" fill="none" aria-label="켜짐"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".12"/><path d="M6 10.2l2.6 2.6L14 7.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CROSS = `<svg class="no" viewBox="0 0 20 20" fill="none" aria-label="꺼짐"><circle cx="10" cy="10" r="10" fill="currentColor" opacity=".12"/><path d="M7 7l6 6M13 7l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+
 function render(d) {
   const t = d.token;
   $("tokenName").textContent = `${t.name ?? ""} (${t.symbol ?? ""}) · 총 ${Number(t.supply).toLocaleString("ko-KR")}개`;
@@ -68,7 +72,7 @@ function render(d) {
     [t.mintAuthority === null, "추가 발행 막힘", "전량 발행 뒤 발행 권한을 없앰. 한도 검사를 건너뛴 발행 불가"],
     [t.metadata.some(([k]) => k === "prospectus_sha256"), "발행 정보 공시", "기초자산·리스 조건·투자설명서 지문 (Metadata)"],
   ];
-  $("features").innerHTML = feats.map(([on, name, d2]) => `<li><span class="${on ? "ok" : "no"}">${on ? "✓" : "✗"}</span><div><b>${esc(name)}</b><span class="d">${esc(d2)}</span></div></li>`).join("")
+  $("features").innerHTML = feats.map(([on, name, d2]) => `<li>${on ? CHECK : CROSS}<div><b>${esc(name)}</b><span class="d">${esc(d2)}</span></div></li>`).join("")
     + `<li><span></span><div><a href="${ex("address", d.mint)}" target="_blank" rel="noopener">Explorer에서 토큰 보기 ↗</a></div></li>`;
 
   $("meta").innerHTML = t.metadata.filter(([k]) => !OPS.includes(k)).map(([k, v]) => `<tr><td>${esc(NAMES[k] ?? k)}</td><td>${esc(fmtVal(k, v))}</td></tr>`).join("");
@@ -96,7 +100,7 @@ function render(d) {
   rows.push(...sorted.filter((r) => r.typeCode === 0).map(row));
   const approved = d.records.filter((r) => r.typeCode !== 0).length;
   $("sInv").textContent = `${approved}명`;
-  $("sInvSub").textContent = `KYC 승인 투자자${blocked ? ` · 국내 거주자 ${blocked}명 차단` : ""}`;
+  $("sInvSub").textContent = `KYC 승인 투자자${blocked ? ` · 국내 ${blocked}명 차단` : ""}`;
   $("investors").innerHTML = `<tr><th>투자자</th><th>유형</th><th>계좌</th><th class="r">보유</th><th>올해 누적 매수액 / 연간 한도</th><th></th></tr>` + rows.join("");
   $("limitNote").textContent = d.config ? `한도는 체인의 설정 계정에서 읽음: 개당 ${d.config.price.toLocaleString("ko-KR")}원, 일반 ${won(lim[1])}, 적격 ${won(lim[2])}, 전문 ${won(lim[3])}. 1억 원은 국내 입법예고안을 옮긴 시연값입니다.` : "";
 
@@ -124,7 +128,7 @@ async function renderDistribution() {
   $("dist").innerHTML = `<tr><th>받는 사람</th><th class="r">보유</th><th class="r">받은 금액 (mUSDC)</th><th>체인 확인</th></tr>` + dist.payouts.map((p) => {
     const s = status?.[p.sig];
     const chk = status === null ? `<span class="tag">확인 못 함</span>` : s && !s.err ? `<span class="tag g">확정</span>` : `<span class="tag r">없음</span>`;
-    return `<tr><td class="who">${esc(p.label)}</td><td class="r">${p.qty.toLocaleString("ko-KR")}개</td><td class="r amber"><b>${(Number(p.amountMicro) / 1e6).toLocaleString("ko-KR")}</b></td><td>${chk} <a href="${p.link}" target="_blank" rel="noopener">↗</a></td></tr>`;
+    return `<tr><td class="who">${esc(p.label)}</td><td class="r">${p.qty.toLocaleString("ko-KR")}개</td><td class="r amt">${(Number(p.amountMicro) / 1e6).toLocaleString("ko-KR")}</td><td>${chk} <a href="${p.link}" target="_blank" rel="noopener">↗</a></td></tr>`;
   }).join("");
   const confirmed = status ? dist.payouts.filter((p) => status[p.sig] && !status[p.sig].err).length : null;
   $("sDist").textContent = n(total);
@@ -141,7 +145,7 @@ async function renderReport(d) {
   let rep = {};
   try { rep = JSON.parse(new TextDecoder().decode(buf)); } catch {}
   const meta = Object.fromEntries(d.token.metadata);
-  $("ops").innerHTML = `<tr><td colspan="3" class="muted small" style="color:var(--muted)">체인에 공시된 ${esc(meta.data_month ?? "")} 값 (토큰 메타데이터) · ✓ = 보고서 파일 값과 같음</td></tr>` +
+  $("ops").innerHTML = `<tr><td colspan="3" class="cap">체인에 공시된 ${esc(meta.data_month ?? "")} 값 (토큰 메타데이터) · ✓ = 보고서 파일 값과 같음</td></tr>` +
     OPS.filter((k) => k in meta && k !== "data_month").map((k) => {
       const fileV = k === "data_status" ? rep.status : rep.values?.[k];
       const m = /^(-?\d+(?:\.\d+)?)/.exec(meta[k]);
@@ -150,12 +154,12 @@ async function renderReport(d) {
     }).join("");
   $("sHash").textContent = same ? "일치" : "불일치";
   $("sHash").parentElement.className = `stat ${same ? "g" : "r"}`;
-  $("report").innerHTML = `<p class="muted small">체인 메모 (데이터 제공자가 함께 서명) ${memo ? `<a href="${ex("tx", memo.sig)}" target="_blank" rel="noopener">↗</a>` : ""}</p>
+  $("report").innerHTML = `<p class="lbl">체인 메모 · 데이터 제공자가 함께 서명 ${memo ? `<a href="${ex("tx", memo.sig)}" target="_blank" rel="noopener">거래 ↗</a>` : ""}</p>
     <p class="hash">${esc(onchain ?? "메모를 찾지 못함")}</p>
-    <p class="muted small">저장소 보고서 파일을 이 브라우저에서 sha256 계산 (<a href="https://github.com/sooohaaan/busan-scrubber-sto/blob/main/sto/data/reports/issue-1-2026-11.json" target="_blank" rel="noopener">원본</a>)</p>
+    <p class="lbl">저장소 보고서 파일을 이 브라우저에서 sha256 계산 · <a href="https://github.com/sooohaaan/busan-scrubber-sto/blob/main/sto/data/reports/issue-1-2026-11.json" target="_blank" rel="noopener">원본</a></p>
     <p class="hash">${local}</p>
-    <div class="verdict ${same ? "g" : "r"}">${same ? "일치: 보고서가 기록 뒤에 바뀌지 않았습니다" : "불일치 또는 확인 못 함"}</div>
-    <p class="muted small" style="margin-top:10px">미검증 잠정치입니다. 지문은 나중의 변조를 막을 뿐, 처음 값이 맞는지는 검증기관의 몫입니다.</p>`;
+    <div class="verdict ${same ? "g" : "r"}">${same ? CHECK.replace('class="ok"', 'width="22" height="22"') + "일치 · 보고서가 기록 뒤에 바뀌지 않았습니다" : "불일치 또는 확인 못 함"}</div>
+    <p class="note">미검증 잠정치입니다. 지문은 나중의 변조를 막을 뿐, 처음 값이 맞는지는 검증기관의 몫입니다.</p>`;
 }
 
 const BADGE = {
@@ -183,7 +187,45 @@ async function live() {
   } finally { btn.disabled = false; btn.textContent = "체인에서 다시 읽기"; }
 }
 
+/* 스크롤 등장 — brothermaze-web App.tsx의 useReveal과 같은 방식.
+ * 제목은 어절을 nowrap으로 감싼 뒤 글자 단위로 쪼개 순차로 띄움(줄바꿈은 어절 사이에서만). */
+function splitChars(el, counter) {
+  for (const node of [...el.childNodes]) {
+    if (node.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      for (const part of node.textContent.split(/(\s+)/)) {
+        if (!part.trim()) { frag.append(part); continue; }
+        const g = document.createElement("span"); g.className = "wgroup";
+        for (const ch of part) {
+          const w = document.createElement("span"); w.className = "word"; w.textContent = ch;
+          w.style.setProperty("--i", Math.min(counter.i++, 40)); g.append(w);
+        }
+        frag.append(g);
+      }
+      node.replaceWith(frag);
+    } else if (node.nodeType === 1 && node.tagName !== "BR") splitChars(node, counter);
+  }
+}
+function reveal() {
+  const hdr = $("hdr");
+  const onScroll = () => hdr.classList.toggle("scrolled", scrollY > 4);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if (!document.documentElement.classList.contains("reveal-ready")) return;
+  document.querySelectorAll(".reveal-words").forEach((el) => splitChars(el, { i: 0 }));
+  const targets = [...document.querySelectorAll(".reveal-children > *, .reveal-words")];
+  targets.forEach((el) => {
+    if (el.classList.contains("reveal-words")) return;
+    const order = [...el.parentElement.children].indexOf(el);
+    el.style.transitionDelay = `${Math.min(order, 4) * 60}ms`;
+  });
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.classList.toggle("is-in", e.isIntersecting);
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+  targets.forEach((el) => io.observe(el));
+}
+
 (async () => {
+  reveal();
   labels = await fetch("data/labels.json").then((r) => r.json()).catch(() => ({}));
   snap = await fetch("data/snapshot.json").then((r) => r.json()).catch(() => null);
   if (snap && snap.mint === MINT) { render(snap); setBadge("wait", snap.readAt); renderReport(snap); }
