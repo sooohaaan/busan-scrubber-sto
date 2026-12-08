@@ -8,12 +8,12 @@
   --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* 브랜드 블루 */
-  --brand-50: #ebf5ff;
-  --brand-100: #d4e9ff;
-  --brand-600: #0d82ff; /* 큰 글자·버튼 배경·아이콘·막대 */
-  --brand-700: #0967ce; /* 작은 글자용 (흰 배경 대비 5.4:1) */
-  --brand-800: #0854a8;
+  /* 브랜드 보라 — 피치덱 강조색(#9590ef)과 같은 색상 계열 */
+  --brand-50: #f3f1ff;
+  --brand-100: #e6e2ff;
+  --brand-600: #6e5ef0; /* 큰 글자·아이콘·막대 (흰 배경 대비 4.6:1) */
+  --brand-700: #5544cc; /* 작은 글자·버튼 배경 (흰 배경 6.8:1, brand-50 위 6.1:1) */
+  --brand-800: #4334a8; /* 버튼 hover */
 
   /* 골드 — 막대 같은 면에만 (글자색으로 쓰지 않음) */
   --gold-600: #d99a14;
@@ -37,8 +37,8 @@
 
   --radius-card: 52px;
   --radius-inner: 20px;
-  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 16px rgb(9 103 206 / 0.07);
-  --shadow-float: 0 2px 6px rgb(16 24 40 / 0.06), 0 16px 40px rgb(9 103 206 / 0.14);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 16px rgb(85 68 204 / 0.08);
+  --shadow-float: 0 2px 6px rgb(16 24 40 / 0.06), 0 16px 40px rgb(85 68 204 / 0.16);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
