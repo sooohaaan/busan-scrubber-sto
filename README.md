@@ -9,6 +9,7 @@
 
 | 무엇 | 위치 |
 |---|---|
+| **라이브 현황 페이지** (devnet에서 바로 읽음, 읽기 전용) | [sooohaaan.github.io/busan-scrubber-sto](https://sooohaaan.github.io/busan-scrubber-sto/) |
 | 설계, 규제 요건 → 구현 표, 실행법, devnet 주소, 한계 | [sto/README.md](sto/README.md) |
 | 투자 한도 Transfer Hook (Rust) | [sto/program/src/lib.rs](sto/program/src/lib.rs) |
 | 발행·KYC·분배·데이터 기록 스크립트 | [sto/lib/](sto/lib/), [sto/scripts/](sto/scripts/) |
