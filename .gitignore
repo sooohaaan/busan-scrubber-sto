@@ -13,8 +13,8 @@ sto/state/*.json
 spike/tmp/
 
 # 내부 조사·전략 메모 (제출물 아님)
-reports/
-research_notes/
+/reports/
+/research_notes/
 brainstorming-notes.md
 host-problems.md
 hosts-research.md
@@ -29,3 +29,4 @@ hackathon-overview.md
 
 # 제출 준비 메모
 docs/제출 폼 초안.md
+pitch/fonts/

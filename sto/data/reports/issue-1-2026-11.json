@@ -1,0 +1,14 @@
+{
+  "_notice": "시연 데이터. 가상의 월간 운항·배출 보고서입니다. 실제 선박의 측정값이 아닙니다.",
+  "issue": "issue-1",
+  "month": "2026-11",
+  "vessel": "가칭 벌크선 BUSAN SCRUBBER",
+  "values": {
+    "sox_reduction": 18.4,
+    "fuel_consumption": 1240,
+    "co2_emission": 3861.4,
+    "scrubber_hours": 652
+  },
+  "status": "미검증 잠정치",
+  "note": "CO2 배출량은 연료 소모량 × 중유 배출계수(3.114)로 계산한 값. 스크러버는 CO2를 줄이지 않음"
+}
