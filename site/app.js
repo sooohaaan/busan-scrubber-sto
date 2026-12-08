@@ -243,10 +243,68 @@ function reveal() {
 const SRC_PATH = "sto/program/src/lib.rs";
 const RAW = `https://raw.githubusercontent.com/sooohaaan/busan-scrubber-sto/main/${SRC_PATH}`;
 const BLOB = `https://github.com/sooohaaan/busan-scrubber-sto/blob/main/${SRC_PATH}`;
-let codeCache = null;
+let codeCache = null, readmeCache = null;
+const REPO = "https://github.com/sooohaaan/busan-scrubber-sto";
+
+/** README 정도의 간단한 마크다운만 그림: 제목·인용·문단·목록·표·코드 블록·굵게·인라인 코드·링크.
+ *  저장소 안 상대 링크는 GitHub 주소로 바꿈. "만든 방법" 절은 웹에서는 빼고 보여 줌(README에는 남아 있음). */
+function mdInline(t) {
+  return esc(t)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, href) => {
+      const url = /^https?:/.test(href) ? href : `${REPO}/blob/main/${href.replace(/^\.\//, "")}`;
+      return `<a href="${url}" target="_blank" rel="noopener">${txt}</a>`;
+    });
+}
+function renderMd(md) {
+  const out = [], lines = md.replace(/\r/g, "").split("\n");
+  for (let i = 0; i < lines.length; ) {
+    const l = lines[i];
+    if (l.startsWith("```")) {
+      const buf = []; i++;
+      while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
+      i++; out.push(`<pre class="mdcode"><code>${esc(buf.join("\n"))}</code></pre>`); continue;
+    }
+    const h = /^(#{1,3})\s+(.*)/.exec(l);
+    if (h) { const n = h[1].length + 1; out.push(`<h${n}>${mdInline(h[2])}</h${n}>`); i++; continue; }
+    if (l.startsWith(">")) {
+      const buf = []; while (i < lines.length && lines[i].startsWith(">")) buf.push(lines[i++].replace(/^>\s?/, ""));
+      out.push(`<blockquote>${buf.map(mdInline).join("<br>")}</blockquote>`); continue;
+    }
+    if (l.startsWith("|")) {
+      const rows = []; while (i < lines.length && lines[i].startsWith("|")) rows.push(lines[i++]);
+      const cells = (row) => row.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const body = rows.filter((_, k) => k !== 1 || !/^[\s|:-]+$/.test(rows[1]));
+      out.push(`<div class="scrollx"><table class="mdtbl"><tr>${cells(body[0]).map((c) => `<th>${mdInline(c)}</th>`).join("")}</tr>${body.slice(1).map((row) => `<tr>${cells(row).map((c) => `<td>${mdInline(c)}</td>`).join("")}</tr>`).join("")}</table></div>`); continue;
+    }
+    if (/^[-*]\s/.test(l)) {
+      const buf = []; while (i < lines.length && /^[-*]\s/.test(lines[i])) buf.push(lines[i++].slice(2));
+      out.push(`<ul>${buf.map((x) => `<li>${mdInline(x)}</li>`).join("")}</ul>`); continue;
+    }
+    if (!l.trim()) { i++; continue; }
+    const buf = []; while (i < lines.length && lines[i].trim() && !/^(#|>|\||```|[-*]\s)/.test(lines[i])) buf.push(lines[i++]);
+    out.push(`<p>${mdInline(buf.join(" "))}</p>`);
+  }
+  return out.join("");
+}
 async function openViewer(kind) {
   const dlg = $("viewer"), body = $("viewerBody");
   dlg.className = `viewer is-${kind}`;
+  if (kind === "readme") {
+    $("viewerTitle").textContent = "프로젝트 설명 · README";
+    $("viewerOpen").href = `${REPO}#readme`;
+    body.innerHTML = `<p class="vnote">불러오는 중…</p>`;
+    dlg.showModal();
+    try {
+      readmeCache ??= await fetch(`https://raw.githubusercontent.com/sooohaaan/busan-scrubber-sto/main/README.md`).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); });
+      const md = readmeCache.replace(/\n## 만든 방법[\s\S]*?(?=\n## |$)/, "\n");
+      body.innerHTML = `<article class="md">${renderMd(md)}</article>`;
+    } catch {
+      body.innerHTML = `<p class="vnote">README를 불러오지 못했습니다. 오른쪽 위 "새 탭에서 열기"로 GitHub에서 보세요.</p>`;
+    }
+    return;
+  }
   if (kind === "hook") {
     const url = ex("address", HOOK);
     $("viewerTitle").textContent = `훅 프로그램 ${short(HOOK)} · Solana Explorer`;

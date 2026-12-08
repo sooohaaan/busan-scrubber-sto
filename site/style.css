@@ -343,3 +343,19 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; }
   .code { font-size: 12px; }
   .code .ln::before { width: 40px; margin-right: 12px; padding-right: 8px; }
 }
+
+/* README 보기 */
+.md { flex: 1; overflow: auto; padding: 8px 28px 32px; border-top: 1px solid var(--line); line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.md h2 { font-size: 26px; font-weight: 800; margin: 20px 0 12px; }
+.md h3 { font-size: 19px; font-weight: 800; margin: 32px 0 10px; }
+.md p { margin: 10px 0; color: var(--ink-2); }
+.md blockquote { margin: 12px 0; padding: 12px 18px; border-radius: 16px; background: var(--brand-50); color: var(--ink-2); font-size: 15px; }
+.md ul { margin: 10px 0; padding-left: 20px; color: var(--ink-2); }
+.md code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--fill); padding: 2px 6px; border-radius: 6px; }
+.md .mdcode { margin: 12px 0; padding: 14px 18px; border-radius: 16px; background: #fafafb; border: 1px solid var(--line); overflow: auto; }
+.md .mdcode code { background: none; padding: 0; }
+.md a { padding-block: 4px; }
+.mdtbl { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+.mdtbl th, .mdtbl td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mdtbl th { color: var(--ink-3); font-weight: 600; font-size: 14px; }
+@media (max-width: 47.99rem) { .md { padding: 4px 20px 28px; } .md h2 { font-size: 22px; } .mdtbl { font-size: 14px; } .mdtbl td:first-child { min-width: 9em; } }
